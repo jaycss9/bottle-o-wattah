@@ -1,4 +1,4 @@
-package com.aquapulse.app;
+package com.bottleowatah.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -14,7 +14,7 @@ import java.util.Calendar;
 import java.util.Locale;
 
 public class WaterWidgetProvider extends AppWidgetProvider {
-    public static final String ACTION_WIDGET_ADD = "com.aquapulse.app.ACTION_WIDGET_ADD";
+    public static final String ACTION_WIDGET_ADD = "com.bottleowatah.app.ACTION_WIDGET_ADD";
     public static final String KEY_WIDGET_INTAKE = "widget_intake_ml";
     public static final String KEY_WIDGET_GOAL = "widget_goal_ml";
     public static final String KEY_WIDGET_NEXT = "widget_next_label";

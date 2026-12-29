@@ -1,4 +1,4 @@
-package com.aquapulse.app;
+package com.bottleowatah.app;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -59,7 +59,7 @@ public class WaterReminderReceiver extends BroadcastReceiver {
                 @SuppressWarnings("deprecation")
                 PowerManager.WakeLock wl = pm.newWakeLock(
                         PowerManager.FULL_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE,
-                        "aquapulse:reminder_wake"
+                        "bottleowatah:reminder_wake"
                 );
                 wl.acquire(4000L);
             }

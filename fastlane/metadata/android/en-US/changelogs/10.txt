@@ -1,0 +1,2 @@
+- Renamed internal Android package ID to com.bottleowatah.app and removed all remaining old internal names.
+- Updated F-Droid metadata recipe to com.bottleowatah.app.yml.

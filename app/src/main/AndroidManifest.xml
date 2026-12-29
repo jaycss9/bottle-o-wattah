@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.aquapulse.app">
+    package="com.bottleowatah.app">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
@@ -17,7 +17,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AquaPulse">
+        android:theme="@style/Theme.BottleOWatah">
 
         <activity
             android:name=".MainActivity"
@@ -40,9 +40,9 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="com.aquapulse.app.ACTION_WATER_REMINDER" />
-                <action android:name="com.aquapulse.app.ACTION_TEST_DELAYED" />
-                <action android:name="com.aquapulse.app.ACTION_LOG_FROM_NOTIF" />
+                <action android:name="com.bottleowatah.app.ACTION_WATER_REMINDER" />
+                <action android:name="com.bottleowatah.app.ACTION_TEST_DELAYED" />
+                <action android:name="com.bottleowatah.app.ACTION_LOG_FROM_NOTIF" />
             </intent-filter>
         </receiver>
 
@@ -52,7 +52,7 @@
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.aquapulse.app.ACTION_WIDGET_ADD" />
+                <action android:name="com.bottleowatah.app.ACTION_WIDGET_ADD" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

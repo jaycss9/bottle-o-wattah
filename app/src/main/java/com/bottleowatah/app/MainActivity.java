@@ -1,4 +1,4 @@
-package com.aquapulse.app;
+package com.bottleowatah.app;
 
 import android.Manifest;
 import android.annotation.SuppressLint;

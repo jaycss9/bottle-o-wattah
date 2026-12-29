@@ -1,4 +1,4 @@
-package com.aquapulse.app;
+package com.bottleowatah.app;
 
 import android.app.AlarmManager;
 import android.app.Notification;
@@ -17,7 +17,7 @@ import java.util.Calendar;
 import java.util.Locale;
 
 public class ReminderScheduler {
-    public static final String PREFS_NAME = "aquapulse_prefs";
+    public static final String PREFS_NAME = "bottleowatah_prefs";
     public static final String KEY_START_TIME = "start_time";
     public static final String KEY_END_TIME = "end_time";
     public static final String KEY_INTERVAL_MIN = "interval_min";
@@ -25,10 +25,10 @@ public class ReminderScheduler {
     public static final String KEY_ENABLED = "reminders_enabled";
 
     // New channel ID so Android applies upgraded IMPORTANCE_HIGH + lockscreen + sound settings
-    public static final String CHANNEL_ID = "aquapulse_reminders_v2";
-    public static final String ACTION_WATER_REMINDER = "com.aquapulse.app.ACTION_WATER_REMINDER";
-    public static final String ACTION_TEST_DELAYED = "com.aquapulse.app.ACTION_TEST_DELAYED";
-    public static final String ACTION_LOG_FROM_NOTIF = "com.aquapulse.app.ACTION_LOG_FROM_NOTIF";
+    public static final String CHANNEL_ID = "bottleowatah_reminders_v2";
+    public static final String ACTION_WATER_REMINDER = "com.bottleowatah.app.ACTION_WATER_REMINDER";
+    public static final String ACTION_TEST_DELAYED = "com.bottleowatah.app.ACTION_TEST_DELAYED";
+    public static final String ACTION_LOG_FROM_NOTIF = "com.bottleowatah.app.ACTION_LOG_FROM_NOTIF";
     public static final String EXTRA_SLOT_LABEL = "slot_label";
     public static final String EXTRA_NOTIF_ID = "notif_id";
 
