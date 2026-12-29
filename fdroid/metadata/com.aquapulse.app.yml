@@ -13,14 +13,14 @@ RepoType: git
 Repo: https://github.com/YOUR_USERNAME/Bottle-o-watah.git
 
 Builds:
-  - versionName: 1.3.1
-    versionCode: 6
-    commit: v1.3.1
+  - versionName: 1.4.0
+    versionCode: 7
+    commit: v1.4.0
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.3.1
-CurrentVersionCode: 6
+CurrentVersion: 1.4.0
+CurrentVersionCode: 7

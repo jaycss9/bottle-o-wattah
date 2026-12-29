@@ -17,12 +17,55 @@
       --nav-active: #fb923c;
       --toggle-on: #22c55e;
       --hero-text: #f4f8fc;
-      --hero-muted: rgba(212, 228, 245, 0.72);
+      --hero-muted: rgba(212, 228, 245, 0.78);
+      --hero-bg: linear-gradient(180deg, #1b3a5f 0%, #153050 65%, #0f233c 100%);
+      --bottle-stroke: rgba(224, 242, 254, 0.72);
+      --bottle-glass: rgba(255, 255, 255, 0.08);
+      --water-top: #38bdf8;
+      --water-mid: #0ea5e9;
+      --water-bot: #0369a1;
+      --chip-bg: rgba(255, 255, 255, 0.14);
+      --chip-text: #f4f8fc;
     }
 
-    body.theme-day {
+    body.scene-morning {
       --hero-text: #102a43;
       --hero-muted: #486581;
+      --hero-bg: linear-gradient(180deg, #bfe9f7 0%, #e7f6f2 42%, #fde6c4 74%, #f7d1ad 100%);
+      --bottle-stroke: rgba(16, 42, 67, 0.42);
+      --bottle-glass: rgba(255, 255, 255, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.65);
+      --chip-text: #102a43;
+    }
+
+    body.scene-afternoon {
+      --hero-text: #0c2b44;
+      --hero-muted: #315a78;
+      --hero-bg: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 45%, #e0f2fe 78%, #cbe8f6 100%);
+      --bottle-stroke: rgba(12, 43, 68, 0.38);
+      --bottle-glass: rgba(255, 255, 255, 0.38);
+      --chip-bg: rgba(255, 255, 255, 0.68);
+      --chip-text: #0c2b44;
+    }
+
+    body.scene-evening {
+      --hero-text: #fff7ed;
+      --hero-muted: rgba(255, 237, 213, 0.86);
+      --hero-bg: linear-gradient(180deg, #312e81 0%, #6d3b6b 36%, #c26152 68%, #f59e67 100%);
+      --bottle-stroke: rgba(255, 247, 237, 0.66);
+      --bottle-glass: rgba(255, 255, 255, 0.14);
+      --chip-bg: rgba(255, 255, 255, 0.18);
+      --chip-text: #fff7ed;
+    }
+
+    body.scene-night {
+      --hero-text: #f4f8fc;
+      --hero-muted: rgba(212, 228, 245, 0.76);
+      --hero-bg: linear-gradient(180deg, #0b192c 0%, #142c4c 48%, #183a61 80%, #0f233c 100%);
+      --bottle-stroke: rgba(224, 242, 254, 0.62);
+      --bottle-glass: rgba(255, 255, 255, 0.08);
+      --chip-bg: rgba(255, 255, 255, 0.13);
+      --chip-text: #f4f8fc;
     }
 
     * {
@@ -42,28 +85,53 @@
 
     .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Dynamic bird gliding & gentle ambient sway */
+    /* Ambient animations */
     @keyframes birdFloat1 {
       0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(7px, -4px); }
+      50% { transform: translate(8px, -4px); }
     }
     @keyframes birdFloat2 {
       0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(-6px, -3px); }
+      50% { transform: translate(-7px, -3px); }
     }
     @keyframes wingFlap {
       0%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(0.55); }
+      50% { transform: scaleY(0.5); }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(12px); }
     }
     @keyframes starTwinkle {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 0.28; }
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.22; }
+    }
+    @keyframes waveShift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes waveShiftRev {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.75); opacity: 0; }
+      20% { opacity: 0.72; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(-95px) scale(1.15); opacity: 0; }
+    }
+    @keyframes bottlePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.045); }
+      100% { transform: scale(1); }
     }
 
-    .bird-group-1 { animation: birdFloat1 5.5s ease-in-out infinite; }
+    .bird-group-1 { animation: birdFloat1 5.4s ease-in-out infinite; }
     .bird-group-2 { animation: birdFloat2 6.8s ease-in-out infinite; }
-    .wing { transform-box: fill-box; transform-origin: center; animation: wingFlap 2.4s ease-in-out infinite; }
+    .wing { transform-box: fill-box; transform-origin: center; animation: wingFlap 2.2s ease-in-out infinite; }
     .wing-delay { animation-delay: 0.7s; }
+    .cloud { animation: cloudDrift 11s ease-in-out infinite; }
+    .cloud-d1 { animation-delay: 3s; }
     .star { animation: starTwinkle 3.8s ease-in-out infinite; }
     .star-d1 { animation-delay: 1.1s; }
     .star-d2 { animation-delay: 2.2s; }
@@ -80,7 +148,6 @@
       height: 100%;
       background: var(--deck);
     }
-
     .view-area {
       flex: 1;
       overflow-y: auto;
@@ -88,7 +155,6 @@
       -webkit-overflow-scrolling: touch;
       background: var(--deck);
     }
-
     .tab-view {
       display: none;
       min-height: 100%;
@@ -135,126 +201,269 @@
       white-space: nowrap;
     }
 
-    /* ================= HOME TAB ================= */
+    /* ================= HOME TAB WITH 4 SCENES & CENTERED BOTTLE ================= */
     .hero {
       position: relative;
-      padding: 24px 22px 0;
-      background: linear-gradient(180deg, #1b3a5f 0%, #153050 65%, #0f233c 100%);
+      padding: 20px 20px 0;
+      background: var(--hero-bg);
       overflow: hidden;
-    }
-    body.theme-day .hero {
-      background: linear-gradient(180deg, #cdebf5 0%, #e9f5f3 44%, #fde6c4 74%, #f7d6b5 100%);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .hero-copy {
+    .hero-top {
       position: relative;
-      z-index: 3;
-      margin-bottom: 16px;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
     .greeting {
       font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--hero-text);
-      line-height: 1.15;
+      line-height: 1.12;
     }
     .date-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--hero-muted);
       margin-top: 4px;
     }
+    .scene-pill {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .scene-pill:active { transform: scale(0.95); }
 
-    /* Floating Minimal Card */
-    .float-card {
+    /* Background full-bleed scene SVG */
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Centered Interactive Bottle Stage */
+    .bottle-stage {
       position: relative;
       z-index: 4;
-      background: rgba(255, 255, 255, 0.95);
-      color: #102a43;
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 12px 30px -10px rgba(7, 22, 41, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 18px;
+    }
+    .bottle-wrap {
+      position: relative;
+      width: 146px;
+      height: 236px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: -10px;
+      justify-content: center;
+      filter: drop-shadow(0 16px 26px rgba(6, 20, 38, 0.32));
     }
-    body:not(.theme-day) .float-card {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f4f8fc;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
+    .bottle-wrap.pop { animation: bottlePop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .bottle-cap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 18px;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+      z-index: 5;
     }
-    .float-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #d97706;
+    .bottle-neck {
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 16px;
+      background: var(--bottle-glass);
+      border-left: 2px solid var(--bottle-stroke);
+      border-right: 2px solid var(--bottle-stroke);
+      backdrop-filter: blur(4px);
+      z-index: 4;
     }
-    body:not(.theme-day) .float-meta { color: #7dd3fc; }
-    .float-main {
-      font-size: 15.5px;
-      font-weight: 700;
-      margin-top: 3px;
-      letter-spacing: -0.01em;
-    }
-    .float-right { text-align: right; flex-shrink: 0; }
-    .float-time {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #627d98;
-    }
-    body:not(.theme-day) .float-time { color: rgba(212, 228, 245, 0.8); }
-    .float-action {
-      margin-top: 6px;
-      border: none;
-      background: #0ea5e9;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 10px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #0369a1;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .float-action:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #0369a1;
+    .bottle-body {
+      position: absolute;
+      top: 31px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 122px;
+      height: 202px;
+      border-radius: 34px 34px 26px 26px;
+      border: 2.5px solid var(--bottle-stroke);
+      background: var(--bottle-glass);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+      z-index: 3;
     }
 
-    .landscape {
+    /* Rising Water + Gyro Slosh Layer */
+    .bottle-water-level {
+      position: absolute;
+      left: -30%;
+      right: -30%;
+      bottom: -24px;
+      height: calc(100% + 24px);
+      transform: translateY(100%);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .bottle-slosh {
       position: relative;
-      z-index: 2;
+      width: 100%;
+      height: 100%;
+      transform-origin: center 14px;
+      will-change: transform;
+    }
+    .bottle-wave {
+      position: absolute;
+      left: 0;
+      width: 200%;
+      height: 22px;
+    }
+    .bottle-wave-1 {
+      top: -13px;
+      color: #38bdf8;
+      animation: waveShift 3.6s linear infinite;
+    }
+    .bottle-wave-2 {
+      top: -16px;
+      color: rgba(125, 211, 252, 0.65);
+      animation: waveShiftRev 5.2s linear infinite;
+    }
+    .bottle-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 46%, #0369a1 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .b-bubble {
+      position: absolute;
+      bottom: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      animation: bubbleRise linear infinite;
+    }
+
+    /* Glass reflection & tick marks */
+    .bottle-gloss {
+      position: absolute;
+      top: 14px;
+      left: 11px;
+      width: 12px;
+      height: 136px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 100%);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .bottle-ticks {
+      position: absolute;
+      right: 10px;
+      top: 28px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .bottle-ticks span {
       display: block;
-      width: calc(100% + 76px);
-      margin: 0 -38px;
-      height: 190px;
+      height: 1.5px;
+      background: #fff;
+      border-radius: 2px;
+    }
+    .bottle-readout {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(6, 24, 44, 0.45);
+    }
+    .bottle-pct {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .bottle-ml {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 4px;
+    }
+
+    /* Next reminder compact floating bar right under bottle */
+    .next-bar {
+      margin-top: 10px;
+      background: rgba(11, 26, 46, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      color: #f4f8fc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .next-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
     }
 
     /* Lower Deck */
     .deck {
-      padding: 20px 22px 28px;
+      padding: 18px 20px 26px;
       background: var(--deck);
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
-
     .deck-heading {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .deck-heading h2 {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
+    .deck-heading h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
     .deck-link {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -268,57 +477,7 @@
     .deck-link:disabled { opacity: 0.3; }
     .deck-link:active { transform: scale(0.96); }
 
-    /* Clean Hydration Progress Block */
-    .hydrate-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .hydrate-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .hydrate-left { display: flex; align-items: center; gap: 12px; }
-    .drop-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hydrate-amount { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-    .hydrate-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .hydrate-pct { font-size: 20px; font-weight: 700; color: #7dd3fc; }
-
-    .bar-track {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Tactile, unmistakably clickable Quick Log Buttons */
-    .quick-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      margin-bottom: -6px;
-    }
+    /* Tactile Quick Log Buttons */
     .quick-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -333,7 +492,7 @@
       text-align: center;
       cursor: pointer;
       box-shadow: 0 4px 0 #081526, 0 8px 16px -6px rgba(0, 0, 0, 0.45);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
     .qbtn.primary {
       border-color: #38bdf8;
@@ -341,27 +500,28 @@
       color: #ffffff;
       box-shadow: 0 4px 0 #075985, 0 10px 20px -6px rgba(14, 165, 233, 0.55);
     }
-    .qbtn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #081526;
+    .qbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #081526; }
+    .qbtn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #075985; }
+    .qbtn strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .qbtn span { display: block; font-size: 11px; font-weight: 600; opacity: 0.84; margin-top: 2px; }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .qbtn.primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #075985;
+    .m-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
     }
-    .qbtn strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .qbtn span {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.82;
-      margin-top: 2px;
-    }
+    .m-stat strong { font-size: 14px; color: var(--text); font-weight: 700; }
 
     /* ================= SCHEDULE TAB ================= */
     .sched-hero {
@@ -370,30 +530,9 @@
       background: linear-gradient(180deg, #1b3a5f 0%, #142f4f 68%, #0f233c 100%);
       overflow: hidden;
     }
-    .sched-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: #f4f8fc;
-      position: relative;
-      z-index: 3;
-    }
-    .sched-date {
-      font-size: 13px;
-      color: rgba(212, 228, 245, 0.72);
-      margin-top: 4px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .toggle-wrap {
-      margin-top: 14px;
-      position: relative;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .sched-title { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #f4f8fc; position: relative; z-index: 3; }
+    .sched-date { font-size: 13px; color: rgba(212, 228, 245, 0.72); margin-top: 4px; position: relative; z-index: 3; }
+    .toggle-wrap { margin-top: 14px; position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 10px; }
     .switch {
       position: relative;
       width: 48px;
@@ -418,20 +557,9 @@
     }
     .switch.on .switch-knob { transform: translateX(22px); }
     .toggle-label { font-size: 12.5px; color: rgba(212, 228, 245, 0.85); font-weight: 500; }
+    .sched-landscape { display: block; width: calc(100% + 76px); margin: -6px -38px 0; height: 118px; }
 
-    .sched-landscape {
-      display: block;
-      width: calc(100% + 76px);
-      margin: -6px -38px 0;
-      height: 124px;
-    }
-
-    .timeline-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .timeline-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .timeline-head h2 { font-size: 18px; font-weight: 600; }
     .plus-btn {
       width: 40px;
@@ -478,36 +606,10 @@
       z-index: 2;
       flex-shrink: 0;
     }
-    .t-row.done .t-node {
-      background: rgba(14, 165, 233, 0.22);
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #38bdf8;
-    }
-    .t-row.next .t-node {
-      background: #0ea5e9;
-      border-color: #38bdf8;
-      color: #fff;
-    }
-    .t-live-dot {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      border: 2px solid var(--deck);
-    }
-    .t-row:not(:last-child) .t-left::after {
-      content: "";
-      position: absolute;
-      left: 16.5px;
-      top: 36px;
-      bottom: -24px;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.1);
-      z-index: 1;
-    }
+    .t-row.done .t-node { background: rgba(14, 165, 233, 0.22); border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
+    .t-row.next .t-node { background: #0ea5e9; border-color: #38bdf8; color: #fff; }
+    .t-live-dot { position: absolute; top: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 2px solid var(--deck); }
+    .t-row:not(:last-child) .t-left::after { content: ""; position: absolute; left: 16.5px; top: 36px; bottom: -24px; width: 1px; background: rgba(255, 255, 255, 0.1); z-index: 1; }
     .t-name { font-size: 14px; font-weight: 600; }
     .t-row.done .t-name { color: var(--muted); }
     .t-status { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -516,78 +618,23 @@
     .t-row.next .t-time { color: var(--text); font-weight: 600; }
 
     /* ================= SETTINGS TAB ================= */
-    .settings-wrap {
-      padding: 24px 22px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .settings-wrap { padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 15px; }
     .settings-title { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
     .settings-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .s-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .s-card-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
+    .s-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .s-card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
-    .field input {
-      width: 100%;
-      background: rgba(11, 26, 46, 0.78);
-      border: 1px solid #2b4c73;
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
+    .field input { width: 100%; background: rgba(11, 26, 46, 0.78); border: 1px solid #2b4c73; border-radius: 12px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 600; outline: none; }
     .field input:focus { border-color: #38bdf8; }
     .s-row { display: flex; align-items: center; justify-content: space-between; padding: 2px 0; }
     .s-row-title { font-size: 14px; font-weight: 600; }
     .s-row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .btn-full {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 700;
-      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #075985;
-    }
+    .btn-full { width: 100%; border: none; border-radius: 14px; padding: 13px; font-size: 14px; font-weight: 700; background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); color: #fff; cursor: pointer; box-shadow: 0 3px 0 #075985; }
     .btn-full:active { transform: translateY(2px); box-shadow: 0 1px 0 #075985; }
-    .btn-outline {
-      width: 100%;
-      border: 1.5px solid #2b4c73;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      background: #142b47;
-      color: var(--text);
-      cursor: pointer;
-      box-shadow: 0 3px 0 #081526;
-    }
+    .btn-outline { width: 100%; border: 1.5px solid #2b4c73; border-radius: 14px; padding: 12px; font-size: 13.5px; font-weight: 600; background: #142b47; color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #081526; }
     .btn-outline:active { transform: translateY(2px); box-shadow: 0 1px 0 #081526; }
-    .btn-danger {
-      color: #fca5a5;
-      border-color: rgba(248, 113, 113, 0.35);
-      background: rgba(127, 29, 29, 0.25);
-    }
+    .btn-danger { color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); background: rgba(127, 29, 29, 0.25); }
 
     /* ================= BOTTOM NAV BAR ================= */
     .bottom-nav {
@@ -598,23 +645,13 @@
       grid-template-columns: repeat(3, 1fr);
       flex-shrink: 0;
     }
-    .nav-item {
-      background: none;
-      border: none;
-      color: rgba(212, 228, 245, 0.6);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
+    .nav-item { background: none; border: none; color: rgba(212, 228, 245, 0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
     .nav-item.active { color: var(--nav-active); }
     .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
     .nav-item.active .nav-dot { background: var(--nav-active); }
   </style>
 </head>
-<body>
+<body class="scene-morning">
   <div id="toast" class="toast">
     <div>
       <div id="toastTitle" class="toast-title">Time to drink water</div>
@@ -626,119 +663,194 @@
   <div class="app">
     <main class="view-area">
 
-      <!-- TAB 1: HOME -->
+      <!-- TAB 1: HOME (4 SCENES + CENTERED GYRO WATER BOTTLE) -->
       <section id="tab-home" class="tab-view active">
         <div class="hero">
-          <div class="hero-copy">
-            <h1 id="greetingText" class="greeting">Good afternoon</h1>
-            <p id="dateText" class="date-sub">Tuesday, 29 December</p>
-          </div>
-
-          <div class="float-card">
+          <div class="hero-top">
             <div>
-              <div class="float-meta">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.7 8.1 21.8 12 21.8C15.9 21.8 19 18.7 19 14.8C19 10.1 12 2.5 12 2.5Z"/>
-                </svg>
-                <span>Next reminder</span>
-              </div>
-              <div id="nextCountdown" class="float-main tabular">In --:--</div>
+              <h1 id="greetingText" class="greeting">Good morning</h1>
+              <p id="dateText" class="date-sub">Tuesday, 29 December</p>
             </div>
-            <div class="float-right">
-              <div id="nextTime" class="float-time tabular">--:--</div>
-              <button id="heroLogBtn" class="float-action">+250 ml</button>
-            </div>
+            <button id="sceneCycleBtn" class="scene-pill" title="Preview time-of-day scene">Auto</button>
           </div>
 
-          <!-- DAY PARALLAX LANDSCAPE -->
-          <svg id="heroSceneDay" class="landscape" viewBox="0 0 440 190" preserveAspectRatio="xMidYMax slice">
-            <g class="p-layer" data-depth-x="6" data-depth-y="4">
-              <circle cx="222" cy="96" r="46" fill="#fef08a" opacity="0.93"/>
+          <!-- SCENE 1: MORNING -->
+          <svg id="scene-morning" class="scene-bg" viewBox="0 0 420 360" preserveAspectRatio="xMidYMax slice">
+            <g class="p-layer" data-dx="6" data-dy="4">
+              <circle cx="96" cy="146" r="38" fill="#fef08a" opacity="0.92"/>
             </g>
-            <g class="p-layer" data-depth-x="16" data-depth-y="6">
+            <g class="p-layer" data-dx="14" data-dy="6">
               <g class="bird-group-1">
-                <path class="wing" d="M168,64 Q172,58 176,64 Q180,58 184,64" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
-                <path class="wing wing-delay" d="M192,52 Q195,47 198,52 Q201,47 204,52" fill="none" stroke="#475569" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-              </g>
-              <g class="bird-group-2">
-                <path class="wing wing-delay" d="M254,56 Q258,51 262,56 Q266,51 270,56" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-                <path class="wing" d="M280,68 Q283,64 286,68 Q289,64 292,68" fill="none" stroke="#475569" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+                <path class="wing" d="M278,108 Q282,102 286,108 Q290,102 294,108" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/>
+                <path class="wing wing-delay" d="M304,96 Q307,91 310,96 Q313,91 316,96" fill="none" stroke="#475569" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
               </g>
             </g>
-            <g class="p-layer" data-depth-x="10" data-depth-y="3">
-              <path d="M-20,124 Q80,90 165,114 T310,104 T460,122 L460,190 L-20,190 Z" fill="#d97757" opacity="0.58"/>
+            <g class="p-layer" data-dx="10" data-dy="3">
+              <path d="M-24,268 Q82,216 178,248 T326,232 T450,260 L450,370 L-24,370 Z" fill="#e07a5f" opacity="0.55"/>
             </g>
-            <g class="p-layer" data-depth-x="16" data-depth-y="5">
-              <path d="M-20,136 Q105,98 205,128 T460,122 L460,190 L-20,190 Z" fill="#1e4976" opacity="0.9"/>
-              <path d="M198,128 Q222,138 212,154 Q202,168 232,190 L172,190 Q194,164 196,150 Z" fill="#38bdf8" opacity="0.35"/>
+            <g class="p-layer" data-dx="16" data-dy="5">
+              <path d="M-24,292 Q105,244 218,282 T450,270 L450,370 L-24,370 Z" fill="#2c5e8a" opacity="0.88"/>
             </g>
-            <g class="p-layer" data-depth-x="24" data-depth-y="7">
-              <path d="M-20,152 Q125,130 230,152 T460,142 L460,190 L-20,190 Z" fill="#0f233c"/>
-              <path d="M36,144 L43,112 L50,144 Z M56,148 L63,108 L70,148 Z M372,146 L379,108 L386,146 Z M392,150 L398,120 L404,150 Z" fill="#091626"/>
+            <g class="p-layer" data-dx="22" data-dy="6">
+              <path d="M-24,322 Q130,294 240,322 T450,310 L450,370 L-24,370 Z" fill="#0f233c"/>
+              <path d="M28,312 L35,274 L42,312 Z M48,316 L56,270 L64,316 Z M360,312 L367,270 L374,312 Z M382,316 L388,284 L394,316 Z" fill="#091626"/>
             </g>
           </svg>
 
-          <!-- NIGHT PARALLAX LANDSCAPE -->
-          <svg id="heroSceneNight" class="landscape" viewBox="0 0 440 190" preserveAspectRatio="xMidYMax slice" style="display:none;">
-            <g class="p-layer" data-depth-x="5" data-depth-y="3">
-              <circle class="star" cx="62" cy="36" r="1.4" fill="#e0f2fe"/>
-              <circle class="star star-d1" cx="128" cy="24" r="1.1" fill="#e0f2fe"/>
-              <circle class="star star-d2" cx="198" cy="48" r="1.2" fill="#e0f2fe"/>
-              <circle class="star" cx="264" cy="24" r="1.4" fill="#e0f2fe"/>
-              <circle class="star star-d1" cx="352" cy="40" r="1.1" fill="#e0f2fe"/>
-              <path d="M314,48 A22,22 0 1,0 346,76 A17,17 0 1,1 314,48 Z" fill="#f8fafc" opacity="0.95"/>
+          <!-- SCENE 2: AFTERNOON -->
+          <svg id="scene-afternoon" class="scene-bg" viewBox="0 0 420 360" preserveAspectRatio="xMidYMax slice" style="display:none;">
+            <g class="p-layer" data-dx="6" data-dy="4">
+              <circle cx="320" cy="108" r="34" fill="#fde047" opacity="0.95"/>
             </g>
-            <g class="p-layer" data-depth-x="16" data-depth-y="6">
-              <g class="bird-group-1">
-                <path class="wing" d="M138,68 Q142,63 146,68 Q150,63 154,68" fill="none" stroke="#bae6fd" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-                <path class="wing wing-delay" d="M164,58 Q167,54 170,58 Q173,54 176,58" fill="none" stroke="#bae6fd" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+            <g class="p-layer" data-dx="11" data-dy="4">
+              <g class="cloud" opacity="0.78">
+                <path d="M40,126 Q40,112 56,112 Q66,98 84,106 Q100,104 102,120 Q114,122 110,132 L42,132 Z" fill="#ffffff"/>
+              </g>
+              <g class="cloud cloud-d1" opacity="0.65">
+                <path d="M286,158 Q286,147 298,147 Q306,136 320,142 Q334,141 335,153 Q344,155 342,163 L288,163 Z" fill="#ffffff"/>
               </g>
             </g>
-            <g class="p-layer" data-depth-x="11" data-depth-y="4">
-              <path d="M-20,130 L88,78 L184,132 L272,92 L364,130 L460,104 L460,190 L-20,190 Z" fill="#17528a"/>
+            <g class="p-layer" data-dx="16" data-dy="6">
+              <g class="bird-group-2">
+                <path class="wing" d="M126,118 Q130,112 134,118 Q138,112 142,118" fill="none" stroke="#1e3a5f" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+                <path class="wing wing-delay" d="M150,106 Q153,101 156,106 Q159,101 162,106" fill="none" stroke="#1e3a5f" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+              </g>
             </g>
-            <g class="p-layer" data-depth-x="17" data-depth-y="5">
-              <path d="M-20,150 Q115,116 230,142 T460,130 L460,190 L-20,190 Z" fill="#11345a"/>
+            <g class="p-layer" data-dx="10" data-dy="3">
+              <path d="M-24,266 L76,204 L182,256 L284,212 L378,256 L450,232 L450,370 L-24,370 Z" fill="#3b82a6" opacity="0.62"/>
             </g>
-            <g class="p-layer" data-depth-x="24" data-depth-y="7">
-              <path d="M-20,162 Q145,142 285,162 T460,152 L460,190 L-20,190 Z" fill="#0f233c"/>
-              <path d="M352,158 L359,116 L366,158 Z M374,162 L381,126 L388,162 Z M52,158 L59,122 L66,158 Z" fill="#081322"/>
+            <g class="p-layer" data-dx="16" data-dy="5">
+              <path d="M-24,296 Q110,256 225,288 T450,276 L450,370 L-24,370 Z" fill="#1b547d" opacity="0.9"/>
+            </g>
+            <g class="p-layer" data-dx="22" data-dy="6">
+              <path d="M-24,324 Q140,298 258,324 T450,312 L450,370 L-24,370 Z" fill="#0f233c"/>
             </g>
           </svg>
+
+          <!-- SCENE 3: EVENING -->
+          <svg id="scene-evening" class="scene-bg" viewBox="0 0 420 360" preserveAspectRatio="xMidYMax slice" style="display:none;">
+            <g class="p-layer" data-dx="5" data-dy="3">
+              <circle class="star" cx="68" cy="78" r="1.2" fill="#ffedd5"/>
+              <circle class="star star-d1" cx="348" cy="64" r="1.3" fill="#ffedd5"/>
+              <circle cx="212" cy="218" r="46" fill="#fed7aa" opacity="0.88"/>
+            </g>
+            <g class="p-layer" data-dx="16" data-dy="6">
+              <g class="bird-group-1">
+                <path class="wing" d="M84,142 Q89,136 94,142 Q99,136 104,142" fill="none" stroke="#fff7ed" stroke-width="1.6" stroke-linecap="round" opacity="0.68"/>
+                <path class="wing wing-delay" d="M312,134 Q316,129 320,134 Q324,129 328,134" fill="none" stroke="#fff7ed" stroke-width="1.4" stroke-linecap="round" opacity="0.58"/>
+              </g>
+            </g>
+            <g class="p-layer" data-dx="10" data-dy="3">
+              <path d="M-24,264 Q90,224 195,258 T340,234 T450,260 L450,370 L-24,370 Z" fill="#6d3b6b" opacity="0.72"/>
+            </g>
+            <g class="p-layer" data-dx="16" data-dy="5">
+              <path d="M-24,296 Q110,256 225,286 T450,278 L450,370 L-24,370 Z" fill="#312e63" opacity="0.92"/>
+            </g>
+            <g class="p-layer" data-dx="22" data-dy="6">
+              <path d="M-24,324 Q135,296 250,324 T450,312 L450,370 L-24,370 Z" fill="#0f233c"/>
+              <path d="M34,316 L41,276 L48,316 Z M56,320 L63,286 L70,320 Z M362,318 L369,274 L376,318 Z" fill="#091526"/>
+            </g>
+          </svg>
+
+          <!-- SCENE 4: NIGHT -->
+          <svg id="scene-night" class="scene-bg" viewBox="0 0 420 360" preserveAspectRatio="xMidYMax slice" style="display:none;">
+            <g class="p-layer" data-dx="5" data-dy="3">
+              <circle class="star" cx="56" cy="96" r="1.4" fill="#e0f2fe"/>
+              <circle class="star star-d1" cx="114" cy="68" r="1.1" fill="#e0f2fe"/>
+              <circle class="star star-d2" cx="256" cy="58" r="1.3" fill="#e0f2fe"/>
+              <circle class="star" cx="352" cy="148" r="1.1" fill="#e0f2fe"/>
+              <circle class="star star-d1" cx="84" cy="166" r="1.2" fill="#e0f2fe"/>
+              <path d="M312,92 A22,22 0 1,0 344,120 A17,17 0 1,1 312,92 Z" fill="#f8fafc" opacity="0.95"/>
+            </g>
+            <g class="p-layer" data-dx="14" data-dy="5">
+              <g class="bird-group-2">
+                <path class="wing" d="M108,136 Q112,131 116,136 Q120,131 124,136" fill="none" stroke="#bae6fd" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
+              </g>
+            </g>
+            <g class="p-layer" data-dx="11" data-dy="4">
+              <path d="M-24,274 L84,212 L182,272 L274,226 L366,272 L450,242 L450,370 L-24,370 Z" fill="#17528a" opacity="0.82"/>
+            </g>
+            <g class="p-layer" data-dx="17" data-dy="5">
+              <path d="M-24,300 Q112,262 226,290 T450,278 L450,370 L-24,370 Z" fill="#11345a"/>
+            </g>
+            <g class="p-layer" data-dx="22" data-dy="6">
+              <path d="M-24,326 Q142,302 268,326 T450,316 L450,370 L-24,370 Z" fill="#0f233c"/>
+              <path d="M350,318 L357,274 L364,318 Z M372,322 L379,288 L386,322 Z M44,318 L51,280 L58,318 Z" fill="#081322"/>
+            </g>
+          </svg>
+
+          <!-- CENTERED INTERACTIVE WATER BOTTLE -->
+          <div class="bottle-stage">
+            <div id="bottleWrap" class="bottle-wrap">
+              <div class="bottle-cap"></div>
+              <div class="bottle-neck"></div>
+              <div class="bottle-body">
+                <!-- Water Level (rises smoothly as you drink) -->
+                <div id="bottleLevel" class="bottle-water-level">
+                  <!-- Gyro Slosh Layer (tilts & shakes with phone gyro) -->
+                  <div id="bottleSlosh" class="bottle-slosh">
+                    <svg class="bottle-wave bottle-wave-2" viewBox="0 0 600 40" preserveAspectRatio="none">
+                      <path fill="currentColor" d="M0,20 Q75,38 150,20 T300,20 T450,20 T600,20 L600,40 L0,40 Z"/>
+                    </svg>
+                    <svg class="bottle-wave bottle-wave-1" viewBox="0 0 600 40" preserveAspectRatio="none">
+                      <path fill="currentColor" d="M0,20 Q75,2 150,20 T300,20 T450,20 T600,20 L600,40 L0,40 Z"/>
+                    </svg>
+                    <div class="bottle-fill">
+                      <span class="b-bubble" style="width:6px;height:6px;left:28%;animation-duration:3.2s;"></span>
+                      <span class="b-bubble" style="width:5px;height:5px;left:52%;animation-duration:4.0s;animation-delay:0.9s;"></span>
+                      <span class="b-bubble" style="width:7px;height:7px;left:66%;animation-duration:3.6s;animation-delay:1.6s;"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Glass highlights & level ticks -->
+                <div class="bottle-gloss"></div>
+                <div class="bottle-ticks">
+                  <span style="width:14px;"></span>
+                  <span style="width:8px;"></span>
+                  <span style="width:12px;"></span>
+                  <span style="width:8px;"></span>
+                  <span style="width:14px;"></span>
+                </div>
+
+                <!-- Live Percentage & Intake inside Bottle -->
+                <div class="bottle-readout">
+                  <div id="pctText" class="bottle-pct tabular">0%</div>
+                  <div id="intakeText" class="bottle-ml tabular">0 / 2,500 ml</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="next-bar tabular">
+              <span class="next-dot"></span>
+              <span id="nextSummary">Next · --:--</span>
+            </div>
+          </div>
         </div>
 
+        <!-- Lower Deck: Tactile Quick-Log Buttons -->
         <div class="deck">
           <div class="deck-heading">
-            <h2>Today's hydration</h2>
+            <h2>Fill your bottle</h2>
             <button id="undoBtn" class="deck-link">Undo last</button>
           </div>
 
-          <div class="hydrate-card">
-            <div class="hydrate-top">
-              <div class="hydrate-left">
-                <div class="drop-badge">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.7 8.1 21.8 12 21.8C15.9 21.8 19 18.7 19 14.8C19 10.1 12 2.5 12 2.5Z"/>
-                  </svg>
-                </div>
-                <div>
-                  <div id="intakeText" class="hydrate-amount tabular">0 / 2,500 ml</div>
-                  <div id="remainText" class="hydrate-sub tabular">0 of 19 reminders done</div>
-                </div>
-              </div>
-              <div id="pctText" class="hydrate-pct tabular">0%</div>
-            </div>
-            <div class="bar-track">
-              <div id="barFill" class="bar-fill"></div>
-            </div>
-          </div>
-
-          <div class="quick-label">Tap to log water</div>
           <div class="quick-row">
             <button class="qbtn" data-ml="150"><strong>+150</strong><span>ml</span></button>
             <button class="qbtn primary" data-ml="250"><strong>+250</strong><span>ml</span></button>
             <button class="qbtn" data-ml="350"><strong>+350</strong><span>ml</span></button>
             <button class="qbtn" data-ml="500"><strong>+500</strong><span>ml</span></button>
+          </div>
+
+          <div class="mini-stats">
+            <div class="m-stat">
+              <span>Reminders</span>
+              <strong id="remainText" class="tabular">0 / 19</strong>
+            </div>
+            <div class="m-stat">
+              <span>Left today</span>
+              <strong id="leftMlText" class="tabular">2,500 ml</strong>
+            </div>
           </div>
         </div>
       </section>
@@ -755,22 +867,22 @@
             <span id="reminderToggleLabel" class="toggle-label">Reminders active</span>
           </div>
 
-          <svg class="sched-landscape" viewBox="0 0 440 124" preserveAspectRatio="xMidYMax slice">
-            <g class="p-layer" data-depth-x="5" data-depth-y="3">
+          <svg class="sched-landscape" viewBox="0 0 440 118" preserveAspectRatio="xMidYMax slice">
+            <g class="p-layer" data-dx="5" data-dy="3">
               <circle class="star" cx="102" cy="24" r="1.2" fill="#e0f2fe"/>
               <circle class="star star-d1" cx="224" cy="18" r="1.1" fill="#e0f2fe"/>
               <path d="M332,18 A18,18 0 1,0 358,42 A14,14 0 1,1 332,18 Z" fill="#f8fafc" opacity="0.92"/>
             </g>
-            <g class="p-layer" data-depth-x="14" data-depth-y="5">
+            <g class="p-layer" data-dx="14" data-dy="5">
               <g class="bird-group-2">
                 <path class="wing" d="M168,38 Q171,34 174,38 Q177,34 180,38" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
               </g>
             </g>
-            <g class="p-layer" data-depth-x="11" data-depth-y="3">
-              <path d="M-20,88 L92,42 L196,92 L286,54 L370,88 L460,66 L460,124 L-20,124 Z" fill="#17528a" opacity="0.88"/>
+            <g class="p-layer" data-dx="11" data-dy="3">
+              <path d="M-20,86 L92,40 L196,88 L286,52 L370,84 L460,64 L460,118 L-20,118 Z" fill="#17528a" opacity="0.88"/>
             </g>
-            <g class="p-layer" data-depth-x="20" data-depth-y="5">
-              <path d="M-20,104 Q135,76 270,98 T460,90 L460,124 L-20,124 Z" fill="#0f233c"/>
+            <g class="p-layer" data-dx="20" data-dy="5">
+              <path d="M-20,100 Q135,74 270,96 T460,88 L460,118 L-20,118 Z" fill="#0f233c"/>
             </g>
           </svg>
         </div>
@@ -871,6 +983,7 @@
   <script>
     (function () {
       const KEY = 'aquapulse_min_v2';
+      const SCENE_MODES = ['auto', 'morning', 'afternoon', 'evening', 'night'];
       const DEFAULTS = {
         startTime: '10:00',
         endTime: '22:00',
@@ -905,52 +1018,58 @@
 
       let state = load();
       let activeTab = 'home';
+      let sceneModeIndex = 0; // 0 = auto
       let toastTimer = null;
       let audioCtx = null;
+
+      // Gyro water slosh state
+      let targetSloshAngle = 0;
+      let sloshAngle = 0;
+      let sloshVel = 0;
+      let lastGyroX = 0;
+      let bottleYOffset = 0;
 
       function save() {
         try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      // Smooth hardware gyro/accelerometer parallax handler invoked by Android MainActivity
-      window.onGyroTilt = function (x, y) {
-        const layers = document.querySelectorAll('.p-layer');
-        for (let i = 0; i < layers.length; i++) {
-          const el = layers[i];
-          const dx = parseFloat(el.getAttribute('data-depth-x') || '10');
-          const dy = parseFloat(el.getAttribute('data-depth-y') || '4');
-          const tx = (x * dx).toFixed(2);
-          const ty = (y * dy).toFixed(2);
-          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-        }
+      function resolveScene() {
+        const mode = SCENE_MODES[sceneModeIndex];
+        if (mode !== 'auto') return mode;
+        const h = new Date().getHours();
+        if (h >= 5 && h < 12) return 'morning';
+        if (h >= 12 && h < 17) return 'afternoon';
+        if (h >= 17 && h < 21) return 'evening';
+        return 'night';
+      }
+
+      const SCENE_META = {
+        morning:   { greeting: 'Good morning',   statusHex: '#bfe9f7', lightIcons: true,  label: 'Morning' },
+        afternoon: { greeting: 'Good afternoon', statusHex: '#7dd3fc', lightIcons: true,  label: 'Afternoon' },
+        evening:   { greeting: 'Good evening',   statusHex: '#312e81', lightIcons: false, label: 'Evening' },
+        night:     { greeting: 'Good night',     statusHex: '#0b192c', lightIcons: false, label: 'Night' }
       };
 
-      // Pick up drinks logged from the lock-screen notification action button
-      window.syncPendingLogs = function () {
-        if (window.AndroidBridge && window.AndroidBridge.consumePendingNotifLogs) {
-          try {
-            const count = window.AndroidBridge.consumePendingNotifLogs();
-            if (count > 0) {
-              for (let i = 0; i < count; i++) addDrink(state.settings.glassSizeMl);
-              showToast('Synced', `Logged ${count} drink${count > 1 ? 's' : ''} from notification.`);
-            }
-          } catch (e) {}
-        }
-      };
+      function syncScene() {
+        const scene = resolveScene();
+        const meta = SCENE_META[scene];
+        document.body.classList.remove('scene-morning', 'scene-afternoon', 'scene-evening', 'scene-night');
+        document.body.classList.add(`scene-${scene}`);
 
-      function syncNativeBar() {
-        const hour = new Date().getHours();
-        const isDay = hour >= 6 && hour < 18;
-        document.body.classList.toggle('theme-day', isDay);
+        ['morning', 'afternoon', 'evening', 'night'].forEach(s => {
+          const el = document.getElementById(`scene-${s}`);
+          if (el) el.style.display = s === scene ? 'block' : 'none';
+        });
 
-        document.getElementById('heroSceneDay').style.display = isDay ? 'block' : 'none';
-        document.getElementById('heroSceneNight').style.display = isDay ? 'none' : 'block';
+        document.getElementById('greetingText').textContent = meta.greeting;
+        const mode = SCENE_MODES[sceneModeIndex];
+        document.getElementById('sceneCycleBtn').textContent = mode === 'auto' ? `Auto · ${meta.label}` : meta.label;
 
-        let statusHex = '#1b3a5f';
-        let lightIcons = false;
-        if (activeTab === 'home' && isDay) {
-          statusHex = '#cdebf5';
-          lightIcons = true;
+        let statusHex = meta.statusHex;
+        let lightIcons = meta.lightIcons;
+        if (activeTab === 'schedule') {
+          statusHex = '#1b3a5f';
+          lightIcons = false;
         } else if (activeTab === 'settings') {
           statusHex = '#0f233c';
           lightIcons = false;
@@ -959,6 +1078,54 @@
           try { window.AndroidBridge.setSystemBarColor(statusHex, '#0b1a2e', lightIcons); } catch (e) {}
         }
       }
+
+      // Smooth spring animation loop so bottle water sloshes naturally with gyro/shake
+      function animateBottleWater() {
+        const force = (targetSloshAngle - sloshAngle) * 0.12;
+        sloshVel = (sloshVel + force) * 0.84;
+        sloshAngle += sloshVel;
+
+        const clamped = Math.max(-24, Math.min(24, sloshAngle));
+        const sloshEl = document.getElementById('bottleSlosh');
+        if (sloshEl) {
+          sloshEl.style.transform = `rotate(${clamped.toFixed(2)}deg) translateY(${bottleYOffset.toFixed(1)}px)`;
+        }
+        bottleYOffset *= 0.88;
+        requestAnimationFrame(animateBottleWater);
+      }
+      requestAnimationFrame(animateBottleWater);
+
+      // Hardware gyro/accelerometer hook from Android MainActivity
+      window.onGyroTilt = function (x, y) {
+        const layers = document.querySelectorAll('.p-layer');
+        for (let i = 0; i < layers.length; i++) {
+          const el = layers[i];
+          const dx = parseFloat(el.getAttribute('data-dx') || '10');
+          const dy = parseFloat(el.getAttribute('data-dy') || '4');
+          el.style.transform = `translate3d(${(x * dx).toFixed(2)}px, ${(y * dy).toFixed(2)}px, 0)`;
+        }
+
+        // Bottle water slosh reacts to tilt + sudden shake impulse!
+        const deltaX = x - lastGyroX;
+        lastGyroX = x;
+        targetSloshAngle = x * 16;
+        if (Math.abs(deltaX) > 0.04) {
+          sloshVel += deltaX * 26;
+          bottleYOffset = Math.max(-8, Math.min(8, y * 5));
+        }
+      };
+
+      window.syncPendingLogs = function () {
+        if (window.AndroidBridge && window.AndroidBridge.consumePendingNotifLogs) {
+          try {
+            const count = window.AndroidBridge.consumePendingNotifLogs();
+            if (count > 0) {
+              for (let i = 0; i < count; i++) addDrink(state.settings.glassSizeMl);
+              showToast('Synced', `Logged ${count} drink${count > 1 ? 's' : ''} from notification/widget.`);
+            }
+          } catch (e) {}
+        }
+      };
 
       function syncNativeSchedule() {
         if (window.AndroidBridge && window.AndroidBridge.updateSchedule) {
@@ -978,29 +1145,23 @@
         const [h, m] = (hhmm || '10:00').split(':').map(Number);
         return (h || 0) * 60 + (m || 0);
       }
-
       function fmt12(mins) {
         const w = ((mins % 1440) + 1440) % 1440;
         const h24 = Math.floor(w / 60);
         const m = w % 60;
         return `${h24 % 12 || 12}:${String(m).padStart(2, '0')} ${h24 >= 12 ? 'PM' : 'AM'}`;
       }
-
       function slotId(mins) {
         return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
       }
-
       function getSlots() {
         const s = parseMin(state.settings.startTime);
         const e = parseMin(state.settings.endTime);
         const step = Math.max(5, Number(state.settings.intervalMin) || 40);
         const out = [];
-        for (let t = s; t <= e; t += step) {
-          out.push({ id: slotId(t), minutes: t, label: fmt12(t) });
-        }
+        for (let t = s; t <= e; t += step) out.push({ id: slotId(t), minutes: t, label: fmt12(t) });
         return out;
       }
-
       function totalMl() {
         return state.logs.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
       }
@@ -1039,6 +1200,15 @@
         toastTimer = setTimeout(() => t.classList.remove('show'), 5500);
       }
 
+      function splashBottle() {
+        sloshVel += (Math.random() > 0.5 ? 1 : -1) * 9.5;
+        bottleYOffset = -4;
+        const wrap = document.getElementById('bottleWrap');
+        wrap.classList.remove('pop');
+        void wrap.offsetWidth;
+        wrap.classList.add('pop');
+      }
+
       function addDrink(ml, specificId) {
         const amt = Number(ml) || state.settings.glassSizeMl;
         state.logs.unshift({ amount: amt, ts: Date.now(), slotId: specificId || null });
@@ -1054,6 +1224,7 @@
             state.checkedSlots.push(pick.id);
           }
         }
+        splashBottle();
         save();
         render();
       }
@@ -1067,6 +1238,7 @@
         } else {
           state.checkedSlots.push(id);
           state.logs.unshift({ amount: state.settings.glassSizeMl, ts: Date.now(), slotId: id });
+          splashBottle();
         }
         save();
         render();
@@ -1082,18 +1254,16 @@
           save();
         }
 
-        const hr = now.getHours();
-        document.getElementById('greetingText').textContent =
-          hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
         document.getElementById('dateText').textContent = now.toLocaleDateString(undefined, {
           weekday: 'long', day: 'numeric', month: 'long'
         });
+        syncScene();
 
         const slots = getSlots();
         if (!slots.length) return;
 
         const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-        const nowMin = hr * 60 + now.getMinutes();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
         const due = slots.find(s => s.minutes === nowMin);
         if (state.settings.remindersEnabled && due && state.lastNotified !== `${state.today}_${due.id}`) {
           state.lastNotified = `${state.today}_${due.id}`;
@@ -1102,26 +1272,22 @@
           showToast(`Drink water · ${due.label}`, `Take a sip (${state.settings.glassSizeMl} ml).`);
         }
 
+        const nextSummary = document.getElementById('nextSummary');
         if (!state.settings.remindersEnabled) {
-          document.getElementById('nextCountdown').textContent = 'Paused';
-          document.getElementById('nextTime').textContent = 'Off';
+          nextSummary.textContent = 'Reminders paused';
           return;
         }
         const next = slots.find(s => s.minutes * 60 > nowSec);
-        let diff = 0;
         if (next) {
-          diff = next.minutes * 60 - nowSec;
-          document.getElementById('nextTime').textContent = next.label;
+          const diff = next.minutes * 60 - nowSec;
+          const h = Math.floor(diff / 3600);
+          const m = Math.floor((diff % 3600) / 60);
+          const s = diff % 60;
+          const cd = h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          nextSummary.textContent = `Next · ${next.label} (${cd})`;
         } else {
-          diff = (86400 - nowSec) + slots[0].minutes * 60;
-          document.getElementById('nextTime').textContent = `Tomorrow ${slots[0].label}`;
+          nextSummary.textContent = `Tomorrow · ${slots[0].label}`;
         }
-        const h = Math.floor(diff / 3600);
-        const m = Math.floor((diff % 3600) / 60);
-        const s = diff % 60;
-        document.getElementById('nextCountdown').textContent = h > 0
-          ? `In ${h}h ${String(m).padStart(2, '0')}m`
-          : `In ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       }
 
       function render() {
@@ -1129,14 +1295,22 @@
         const ml = totalMl();
         const goal = Math.max(100, Number(state.settings.dailyGoalMl) || 2500);
         const pct = Math.min(100, Math.round((ml / goal) * 100));
+        const leftMl = Math.max(0, goal - ml);
         const doneCount = slots.filter(s => state.checkedSlots.includes(s.id)).length;
 
-        document.getElementById('intakeText').textContent = `${ml.toLocaleString()} / ${goal.toLocaleString()} ml`;
-        document.getElementById('remainText').textContent = `${doneCount} of ${slots.length} reminders done`;
+        // Fill the centered bottle smoothly (0% = translateY(100%), 100% = translateY(0%))
+        const riseY = Math.max(0, 100 - pct);
+        document.getElementById('bottleLevel').style.transform = `translateY(${riseY}%)`;
         document.getElementById('pctText').textContent = `${pct}%`;
-        document.getElementById('barFill').style.width = `${pct}%`;
-        document.getElementById('heroLogBtn').textContent = `+${state.settings.glassSizeMl} ml`;
+        document.getElementById('intakeText').textContent = `${ml.toLocaleString()} / ${goal.toLocaleString()} ml`;
+        document.getElementById('remainText').textContent = `${doneCount} / ${slots.length}`;
+        document.getElementById('leftMlText').textContent = leftMl === 0 ? 'Goal met!' : `${leftMl.toLocaleString()} ml`;
         document.getElementById('undoBtn').disabled = state.logs.length === 0;
+
+        // Highlight whichever quick button matches the default glass size
+        document.querySelectorAll('.qbtn').forEach(btn => {
+          btn.classList.toggle('primary', Number(btn.getAttribute('data-ml')) === Number(state.settings.glassSizeMl));
+        });
 
         const startL = fmt12(parseMin(state.settings.startTime));
         const endL = fmt12(parseMin(state.settings.endTime));
@@ -1182,7 +1356,6 @@
         document.getElementById('inGoal').value = state.settings.dailyGoalMl;
         document.getElementById('inGlass').value = state.settings.glassSizeMl;
 
-        syncNativeBar();
         updateCountdown();
 
         if (window.AndroidBridge && window.AndroidBridge.updateWidgetData) {
@@ -1200,13 +1373,19 @@
           document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n === btn));
           document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === `tab-${activeTab}`));
           document.querySelector('.view-area').scrollTop = 0;
-          syncNativeBar();
+          syncScene();
         });
+      });
+
+      // Cycle preview across Auto -> Morning -> Afternoon -> Evening -> Night
+      document.getElementById('sceneCycleBtn').addEventListener('click', () => {
+        sceneModeIndex = (sceneModeIndex + 1) % SCENE_MODES.length;
+        syncScene();
+        splashBottle();
       });
 
       // Actions
       document.querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => addDrink(Number(b.getAttribute('data-ml')))));
-      document.getElementById('heroLogBtn').addEventListener('click', () => addDrink(state.settings.glassSizeMl));
       document.getElementById('quickPlusBtn').addEventListener('click', () => {
         addDrink(state.settings.glassSizeMl);
         showToast('Logged', `Added ${state.settings.glassSizeMl} ml.`);
@@ -1220,14 +1399,13 @@
         const r = state.logs.shift();
         if (r && r.slotId) state.checkedSlots = state.checkedSlots.filter(id => id !== r.slotId);
         else if (state.checkedSlots.length) state.checkedSlots.pop();
+        splashBottle();
         save(); render();
       });
 
       document.getElementById('reminderToggle').addEventListener('click', () => {
         state.settings.remindersEnabled = !state.settings.remindersEnabled;
-        save();
-        syncNativeSchedule();
-        render();
+        save(); syncNativeSchedule(); render();
       });
       document.getElementById('soundToggle').addEventListener('click', () => {
         state.settings.soundEnabled = !state.settings.soundEnabled;
@@ -1246,9 +1424,7 @@
         state.settings.intervalMin = Math.max(5, Math.min(180, Number(document.getElementById('inInterval').value) || 40));
         state.settings.dailyGoalMl = Math.max(500, Math.min(6000, Number(document.getElementById('inGoal').value) || 2500));
         state.settings.glassSizeMl = Math.max(50, Math.min(1000, Number(document.getElementById('inGlass').value) || 250));
-        save();
-        syncNativeSchedule();
-        render();
+        save(); syncNativeSchedule(); render();
         showToast('Saved', `Every ${state.settings.intervalMin} min updated.`);
       });
 
@@ -1261,19 +1437,16 @@
           showToast('Scheduled in 5s', 'Alert will trigger in 5 seconds.');
         }
       });
-
       document.getElementById('batteryBtn').addEventListener('click', () => {
         if (window.AndroidBridge && window.AndroidBridge.openBatterySettings) {
           try { window.AndroidBridge.openBatterySettings(); } catch (e) {}
         }
       });
-
       document.getElementById('notifSettingsBtn').addEventListener('click', () => {
         if (window.AndroidBridge && window.AndroidBridge.openNotificationSettings) {
           try { window.AndroidBridge.openNotificationSettings(); } catch (e) {}
         }
       });
-
       document.getElementById('testNotifyBtn').addEventListener('click', () => {
         chime();
         showToast('Test reminder', `Drink ${state.settings.glassSizeMl} ml of water.`);
@@ -1281,7 +1454,6 @@
           try { window.AndroidBridge.testNotification(); } catch (e) {}
         }
       });
-
       document.getElementById('resetDayBtn').addEventListener('click', () => {
         state.logs = []; state.checkedSlots = []; state.lastNotified = null;
         save(); render();

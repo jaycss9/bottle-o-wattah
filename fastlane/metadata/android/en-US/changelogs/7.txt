@@ -1,0 +1,3 @@
+- Added a centered interactive water bottle that fills as you log water.
+- Water inside the bottle sloshes and shakes with your phone's gyro/tilt sensor.
+- Added 4 time-of-day greetings and scenes: Good morning, Good afternoon, Good evening, and Good night (with a preview toggle pill).
