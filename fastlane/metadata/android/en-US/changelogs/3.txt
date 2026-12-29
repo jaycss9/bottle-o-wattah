@@ -1,0 +1,5 @@
+- Upgraded background reminders to AlarmManager.setAlarmClock() for reliable home-screen and lock-screen delivery.
+- Added quick-log action button directly on notifications.
+- Restyled quick-log buttons for clearer tap affordance.
+- Added dynamic tilt parallax to the horizon mountains and gliding birds.
+- Added 5-second lock-screen test alert and battery settings shortcut.

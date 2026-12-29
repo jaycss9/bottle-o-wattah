@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AquaPulse</title>
+  <style>
+    :root {
+      --deck: #0f233c;
+      --deck-deep: #0b1a2e;
+      --surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f8fc;
+      --muted: rgba(212, 228, 245, 0.68);
+      --accent: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --nav-active: #fb923c;
+      --toggle-on: #22c55e;
+      --hero-text: #f4f8fc;
+      --hero-muted: rgba(212, 228, 245, 0.72);
+    }
+
+    body.theme-day {
+      --hero-text: #102a43;
+      --hero-muted: #486581;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--deck-deep);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Dynamic bird gliding & gentle ambient sway */
+    @keyframes birdFloat1 {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(7px, -4px); }
+    }
+    @keyframes birdFloat2 {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-6px, -3px); }
+    }
+    @keyframes wingFlap {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.55); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 0.28; }
+    }
+
+    .bird-group-1 { animation: birdFloat1 5.5s ease-in-out infinite; }
+    .bird-group-2 { animation: birdFloat2 6.8s ease-in-out infinite; }
+    .wing { transform-box: fill-box; transform-origin: center; animation: wingFlap 2.4s ease-in-out infinite; }
+    .wing-delay { animation-delay: 0.7s; }
+    .star { animation: starTwinkle 3.8s ease-in-out infinite; }
+    .star-d1 { animation-delay: 1.1s; }
+    .star-d2 { animation-delay: 2.2s; }
+
+    .p-layer {
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+
+    /* App Shell */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--deck);
+    }
+
+    .view-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      background: var(--deck);
+    }
+
+    .tab-view {
+      display: none;
+      min-height: 100%;
+      flex-direction: column;
+    }
+    .tab-view.active { display: flex; }
+
+    /* Minimal Toast */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 36px);
+      max-width: 390px;
+      background: #142f4f;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #f4f8fc;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      z-index: 120;
+    }
+    .toast.show { display: flex; animation: slideDown 0.25s ease; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translate(-50%, -12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-title { font-size: 13px; font-weight: 600; }
+    .toast-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .toast-btn {
+      border: none;
+      background: #0ea5e9;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ================= HOME TAB ================= */
+    .hero {
+      position: relative;
+      padding: 24px 22px 0;
+      background: linear-gradient(180deg, #1b3a5f 0%, #153050 65%, #0f233c 100%);
+      overflow: hidden;
+    }
+    body.theme-day .hero {
+      background: linear-gradient(180deg, #cdebf5 0%, #e9f5f3 44%, #fde6c4 74%, #f7d6b5 100%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 16px;
+    }
+    .greeting {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--hero-text);
+      line-height: 1.15;
+    }
+    .date-sub {
+      font-size: 13px;
+      color: var(--hero-muted);
+      margin-top: 4px;
+    }
+
+    /* Floating Minimal Card */
+    .float-card {
+      position: relative;
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.95);
+      color: #102a43;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 30px -10px rgba(7, 22, 41, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: -10px;
+    }
+    body:not(.theme-day) .float-card {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f8fc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .float-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d97706;
+    }
+    body:not(.theme-day) .float-meta { color: #7dd3fc; }
+    .float-main {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+    }
+    .float-right { text-align: right; flex-shrink: 0; }
+    .float-time {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #627d98;
+    }
+    body:not(.theme-day) .float-time { color: rgba(212, 228, 245, 0.8); }
+    .float-action {
+      margin-top: 6px;
+      border: none;
+      background: #0ea5e9;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0369a1;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .float-action:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .landscape {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: calc(100% + 76px);
+      margin: 0 -38px;
+      height: 190px;
+    }
+
+    /* Lower Deck */
+    .deck {
+      padding: 20px 22px 28px;
+      background: var(--deck);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .deck-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .deck-heading h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .deck-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 5px 10px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .deck-link:disabled { opacity: 0.3; }
+    .deck-link:active { transform: scale(0.96); }
+
+    /* Clean Hydration Progress Block */
+    .hydrate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .hydrate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .hydrate-left { display: flex; align-items: center; gap: 12px; }
+    .drop-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hydrate-amount { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .hydrate-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hydrate-pct { font-size: 20px; font-weight: 700; color: #7dd3fc; }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tactile, unmistakably clickable Quick Log Buttons */
+    .quick-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: -6px;
+    }
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .qbtn {
+      border: 1.5px solid #2b4c73;
+      background: linear-gradient(180deg, #1b385b 0%, #152d4a 100%);
+      color: #f4f8fc;
+      border-radius: 15px;
+      padding: 13px 4px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #081526, 0 8px 16px -6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
+    }
+    .qbtn.primary {
+      border-color: #38bdf8;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #075985, 0 10px 20px -6px rgba(14, 165, 233, 0.55);
+    }
+    .qbtn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #081526;
+    }
+    .qbtn.primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #075985;
+    }
+    .qbtn strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .qbtn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    /* ================= SCHEDULE TAB ================= */
+    .sched-hero {
+      position: relative;
+      padding: 24px 22px 0;
+      background: linear-gradient(180deg, #1b3a5f 0%, #142f4f 68%, #0f233c 100%);
+      overflow: hidden;
+    }
+    .sched-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #f4f8fc;
+      position: relative;
+      z-index: 3;
+    }
+    .sched-date {
+      font-size: 13px;
+      color: rgba(212, 228, 245, 0.72);
+      margin-top: 4px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .toggle-wrap {
+      margin-top: 14px;
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .switch.on { background: var(--toggle-on); }
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+    .switch.on .switch-knob { transform: translateX(22px); }
+    .toggle-label { font-size: 12.5px; color: rgba(212, 228, 245, 0.85); font-weight: 500; }
+
+    .sched-landscape {
+      display: block;
+      width: calc(100% + 76px);
+      margin: -6px -38px 0;
+      height: 124px;
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .timeline-head h2 { font-size: 18px; font-weight: 600; }
+    .plus-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #fff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #075985;
+    }
+    .plus-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #075985; }
+
+    .timeline { display: flex; flex-direction: column; position: relative; }
+    .t-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 4px;
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+    }
+    .t-left { display: flex; align-items: center; gap: 14px; position: relative; }
+    .t-node {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .t-row.done .t-node {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #38bdf8;
+    }
+    .t-row.next .t-node {
+      background: #0ea5e9;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .t-live-dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid var(--deck);
+    }
+    .t-row:not(:last-child) .t-left::after {
+      content: "";
+      position: absolute;
+      left: 16.5px;
+      top: 36px;
+      bottom: -24px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1;
+    }
+    .t-name { font-size: 14px; font-weight: 600; }
+    .t-row.done .t-name { color: var(--muted); }
+    .t-status { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .t-row.next .t-status { color: #38bdf8; }
+    .t-time { font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .t-row.next .t-time { color: var(--text); font-weight: 600; }
+
+    /* ================= SETTINGS TAB ================= */
+    .settings-wrap {
+      padding: 24px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .settings-title { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
+    .settings-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .s-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    .field input {
+      width: 100%;
+      background: rgba(11, 26, 46, 0.78);
+      border: 1px solid #2b4c73;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .field input:focus { border-color: #38bdf8; }
+    .s-row { display: flex; align-items: center; justify-content: space-between; padding: 2px 0; }
+    .s-row-title { font-size: 14px; font-weight: 600; }
+    .s-row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .btn-full {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #075985;
+    }
+    .btn-full:active { transform: translateY(2px); box-shadow: 0 1px 0 #075985; }
+    .btn-outline {
+      width: 100%;
+      border: 1.5px solid #2b4c73;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #142b47;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #081526;
+    }
+    .btn-outline:active { transform: translateY(2px); box-shadow: 0 1px 0 #081526; }
+    .btn-danger {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+      background: rgba(127, 29, 29, 0.25);
+    }
+
+    /* ================= BOTTOM NAV BAR ================= */
+    .bottom-nav {
+      height: 62px;
+      background: var(--deck-deep);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex-shrink: 0;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: rgba(212, 228, 245, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--nav-active); }
+    .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+    .nav-item.active .nav-dot { background: var(--nav-active); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">
+    <div>
+      <div id="toastTitle" class="toast-title">Time to drink water</div>
+      <div id="toastSub" class="toast-sub">Take a refreshing sip.</div>
+    </div>
+    <button id="toastAddBtn" class="toast-btn">+250 ml</button>
+  </div>
+
+  <div class="app">
+    <main class="view-area">
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="greetingText" class="greeting">Good afternoon</h1>
+            <p id="dateText" class="date-sub">Tuesday, 29 December</p>
+          </div>
+
+          <div class="float-card">
+            <div>
+              <div class="float-meta">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.7 8.1 21.8 12 21.8C15.9 21.8 19 18.7 19 14.8C19 10.1 12 2.5 12 2.5Z"/>
+                </svg>
+                <span>Next reminder</span>
+              </div>
+              <div id="nextCountdown" class="float-main tabular">In --:--</div>
+            </div>
+            <div class="float-right">
+              <div id="nextTime" class="float-time tabular">--:--</div>
+              <button id="heroLogBtn" class="float-action">+250 ml</button>
+            </div>
+          </div>
+
+          <!-- DAY PARALLAX LANDSCAPE -->
+          <svg id="heroSceneDay" class="landscape" viewBox="0 0 440 190" preserveAspectRatio="xMidYMax slice">
+            <g class="p-layer" data-depth-x="6" data-depth-y="4">
+              <circle cx="222" cy="96" r="46" fill="#fef08a" opacity="0.93"/>
+            </g>
+            <g class="p-layer" data-depth-x="16" data-depth-y="6">
+              <g class="bird-group-1">
+                <path class="wing" d="M168,64 Q172,58 176,64 Q180,58 184,64" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+                <path class="wing wing-delay" d="M192,52 Q195,47 198,52 Q201,47 204,52" fill="none" stroke="#475569" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+              </g>
+              <g class="bird-group-2">
+                <path class="wing wing-delay" d="M254,56 Q258,51 262,56 Q266,51 270,56" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                <path class="wing" d="M280,68 Q283,64 286,68 Q289,64 292,68" fill="none" stroke="#475569" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+              </g>
+            </g>
+            <g class="p-layer" data-depth-x="10" data-depth-y="3">
+              <path d="M-20,124 Q80,90 165,114 T310,104 T460,122 L460,190 L-20,190 Z" fill="#d97757" opacity="0.58"/>
+            </g>
+            <g class="p-layer" data-depth-x="16" data-depth-y="5">
+              <path d="M-20,136 Q105,98 205,128 T460,122 L460,190 L-20,190 Z" fill="#1e4976" opacity="0.9"/>
+              <path d="M198,128 Q222,138 212,154 Q202,168 232,190 L172,190 Q194,164 196,150 Z" fill="#38bdf8" opacity="0.35"/>
+            </g>
+            <g class="p-layer" data-depth-x="24" data-depth-y="7">
+              <path d="M-20,152 Q125,130 230,152 T460,142 L460,190 L-20,190 Z" fill="#0f233c"/>
+              <path d="M36,144 L43,112 L50,144 Z M56,148 L63,108 L70,148 Z M372,146 L379,108 L386,146 Z M392,150 L398,120 L404,150 Z" fill="#091626"/>
+            </g>
+          </svg>
+
+          <!-- NIGHT PARALLAX LANDSCAPE -->
+          <svg id="heroSceneNight" class="landscape" viewBox="0 0 440 190" preserveAspectRatio="xMidYMax slice" style="display:none;">
+            <g class="p-layer" data-depth-x="5" data-depth-y="3">
+              <circle class="star" cx="62" cy="36" r="1.4" fill="#e0f2fe"/>
+              <circle class="star star-d1" cx="128" cy="24" r="1.1" fill="#e0f2fe"/>
+              <circle class="star star-d2" cx="198" cy="48" r="1.2" fill="#e0f2fe"/>
+              <circle class="star" cx="264" cy="24" r="1.4" fill="#e0f2fe"/>
+              <circle class="star star-d1" cx="352" cy="40" r="1.1" fill="#e0f2fe"/>
+              <path d="M314,48 A22,22 0 1,0 346,76 A17,17 0 1,1 314,48 Z" fill="#f8fafc" opacity="0.95"/>
+            </g>
+            <g class="p-layer" data-depth-x="16" data-depth-y="6">
+              <g class="bird-group-1">
+                <path class="wing" d="M138,68 Q142,63 146,68 Q150,63 154,68" fill="none" stroke="#bae6fd" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+                <path class="wing wing-delay" d="M164,58 Q167,54 170,58 Q173,54 176,58" fill="none" stroke="#bae6fd" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+              </g>
+            </g>
+            <g class="p-layer" data-depth-x="11" data-depth-y="4">
+              <path d="M-20,130 L88,78 L184,132 L272,92 L364,130 L460,104 L460,190 L-20,190 Z" fill="#17528a"/>
+            </g>
+            <g class="p-layer" data-depth-x="17" data-depth-y="5">
+              <path d="M-20,150 Q115,116 230,142 T460,130 L460,190 L-20,190 Z" fill="#11345a"/>
+            </g>
+            <g class="p-layer" data-depth-x="24" data-depth-y="7">
+              <path d="M-20,162 Q145,142 285,162 T460,152 L460,190 L-20,190 Z" fill="#0f233c"/>
+              <path d="M352,158 L359,116 L366,158 Z M374,162 L381,126 L388,162 Z M52,158 L59,122 L66,158 Z" fill="#081322"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="deck">
+          <div class="deck-heading">
+            <h2>Today's hydration</h2>
+            <button id="undoBtn" class="deck-link">Undo last</button>
+          </div>
+
+          <div class="hydrate-card">
+            <div class="hydrate-top">
+              <div class="hydrate-left">
+                <div class="drop-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.7 8.1 21.8 12 21.8C15.9 21.8 19 18.7 19 14.8C19 10.1 12 2.5 12 2.5Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div id="intakeText" class="hydrate-amount tabular">0 / 2,500 ml</div>
+                  <div id="remainText" class="hydrate-sub tabular">0 of 19 reminders done</div>
+                </div>
+              </div>
+              <div id="pctText" class="hydrate-pct tabular">0%</div>
+            </div>
+            <div class="bar-track">
+              <div id="barFill" class="bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="quick-label">Tap to log water</div>
+          <div class="quick-row">
+            <button class="qbtn" data-ml="150"><strong>+150</strong><span>ml</span></button>
+            <button class="qbtn primary" data-ml="250"><strong>+250</strong><span>ml</span></button>
+            <button class="qbtn" data-ml="350"><strong>+350</strong><span>ml</span></button>
+            <button class="qbtn" data-ml="500"><strong>+500</strong><span>ml</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCHEDULE -->
+      <section id="tab-schedule" class="tab-view">
+        <div class="sched-hero">
+          <h1 class="sched-title">Schedule</h1>
+          <p id="schedSub" class="sched-date">Every 40 min · 10:00 AM – 10:00 PM</p>
+          <div class="toggle-wrap">
+            <button id="reminderToggle" class="switch on" aria-label="Toggle reminders">
+              <span class="switch-knob"></span>
+            </button>
+            <span id="reminderToggleLabel" class="toggle-label">Reminders active</span>
+          </div>
+
+          <svg class="sched-landscape" viewBox="0 0 440 124" preserveAspectRatio="xMidYMax slice">
+            <g class="p-layer" data-depth-x="5" data-depth-y="3">
+              <circle class="star" cx="102" cy="24" r="1.2" fill="#e0f2fe"/>
+              <circle class="star star-d1" cx="224" cy="18" r="1.1" fill="#e0f2fe"/>
+              <path d="M332,18 A18,18 0 1,0 358,42 A14,14 0 1,1 332,18 Z" fill="#f8fafc" opacity="0.92"/>
+            </g>
+            <g class="p-layer" data-depth-x="14" data-depth-y="5">
+              <g class="bird-group-2">
+                <path class="wing" d="M168,38 Q171,34 174,38 Q177,34 180,38" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+              </g>
+            </g>
+            <g class="p-layer" data-depth-x="11" data-depth-y="3">
+              <path d="M-20,88 L92,42 L196,92 L286,54 L370,88 L460,66 L460,124 L-20,124 Z" fill="#17528a" opacity="0.88"/>
+            </g>
+            <g class="p-layer" data-depth-x="20" data-depth-y="5">
+              <path d="M-20,104 Q135,76 270,98 T460,90 L460,124 L-20,124 Z" fill="#0f233c"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="deck" style="padding-top: 14px;">
+          <div class="timeline-head">
+            <h2>Reminders</h2>
+            <button id="quickPlusBtn" class="plus-btn" aria-label="Log 1 glass">+</button>
+          </div>
+          <div id="timelineList" class="timeline"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section id="tab-settings" class="tab-view">
+        <div class="settings-wrap">
+          <div>
+            <h1 class="settings-title">Settings</h1>
+            <p class="settings-sub">Schedule & lock-screen notification controls</p>
+          </div>
+
+          <div class="s-card">
+            <div class="s-card-title">Schedule & Goal</div>
+            <div class="s-grid">
+              <div class="field">
+                <label for="inStart">Start time</label>
+                <input id="inStart" type="time" value="10:00" />
+              </div>
+              <div class="field">
+                <label for="inEnd">End time</label>
+                <input id="inEnd" type="time" value="22:00" />
+              </div>
+            </div>
+            <div class="s-grid">
+              <div class="field">
+                <label for="inInterval">Interval (min)</label>
+                <input id="inInterval" type="number" min="5" max="180" step="5" value="40" />
+              </div>
+              <div class="field">
+                <label for="inGoal">Daily goal (ml)</label>
+                <input id="inGoal" type="number" min="500" max="6000" step="100" value="2500" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="inGlass">Default glass size (ml)</label>
+              <input id="inGlass" type="number" min="50" max="1000" step="50" value="250" />
+            </div>
+            <button id="saveSettingsBtn" class="btn-full">Save & reschedule</button>
+          </div>
+
+          <div class="s-card">
+            <div class="s-card-title">Background & Lock-Screen Alerts</div>
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Water chime sound</div>
+                <div class="s-row-sub">Soft tone with alerts</div>
+              </div>
+              <button id="soundToggle" class="switch on" aria-label="Toggle sound">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+            <button id="testDelayedBtn" class="btn-full">Test lock-screen alert (in 5s)</button>
+            <button id="batteryBtn" class="btn-outline">Allow unrestricted background battery</button>
+            <button id="notifSettingsBtn" class="btn-outline">Lock-screen notification settings</button>
+            <button id="testNotifyBtn" class="btn-outline">Instant test notification</button>
+          </div>
+
+          <button id="resetDayBtn" class="btn-outline btn-danger">Reset today's progress</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" aria-label="Home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="schedule" aria-label="Schedule">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="settings" aria-label="Settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/>
+        </svg>
+        <span class="nav-dot"></span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const KEY = 'aquapulse_min_v2';
+      const DEFAULTS = {
+        startTime: '10:00',
+        endTime: '22:00',
+        intervalMin: 40,
+        dailyGoalMl: 2500,
+        glassSizeMl: 250,
+        soundEnabled: true,
+        remindersEnabled: true
+      };
+
+      const todayKey = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              settings: { ...DEFAULTS, ...(p.settings || {}) },
+              today: p.today || todayKey(),
+              logs: Array.isArray(p.logs) ? p.logs : [],
+              checkedSlots: Array.isArray(p.checkedSlots) ? p.checkedSlots : [],
+              lastNotified: p.lastNotified || null
+            };
+          }
+        } catch (e) {}
+        return { settings: { ...DEFAULTS }, today: todayKey(), logs: [], checkedSlots: [], lastNotified: null };
+      }
+
+      let state = load();
+      let activeTab = 'home';
+      let toastTimer = null;
+      let audioCtx = null;
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // Smooth hardware gyro/accelerometer parallax handler invoked by Android MainActivity
+      window.onGyroTilt = function (x, y) {
+        const layers = document.querySelectorAll('.p-layer');
+        for (let i = 0; i < layers.length; i++) {
+          const el = layers[i];
+          const dx = parseFloat(el.getAttribute('data-depth-x') || '10');
+          const dy = parseFloat(el.getAttribute('data-depth-y') || '4');
+          const tx = (x * dx).toFixed(2);
+          const ty = (y * dy).toFixed(2);
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        }
+      };
+
+      // Pick up drinks logged from the lock-screen notification action button
+      window.syncPendingLogs = function () {
+        if (window.AndroidBridge && window.AndroidBridge.consumePendingNotifLogs) {
+          try {
+            const count = window.AndroidBridge.consumePendingNotifLogs();
+            if (count > 0) {
+              for (let i = 0; i < count; i++) addDrink(state.settings.glassSizeMl);
+              showToast('Synced', `Logged ${count} drink${count > 1 ? 's' : ''} from notification.`);
+            }
+          } catch (e) {}
+        }
+      };
+
+      function syncNativeBar() {
+        const hour = new Date().getHours();
+        const isDay = hour >= 6 && hour < 18;
+        document.body.classList.toggle('theme-day', isDay);
+
+        document.getElementById('heroSceneDay').style.display = isDay ? 'block' : 'none';
+        document.getElementById('heroSceneNight').style.display = isDay ? 'none' : 'block';
+
+        let statusHex = '#1b3a5f';
+        let lightIcons = false;
+        if (activeTab === 'home' && isDay) {
+          statusHex = '#cdebf5';
+          lightIcons = true;
+        } else if (activeTab === 'settings') {
+          statusHex = '#0f233c';
+          lightIcons = false;
+        }
+        if (window.AndroidBridge && window.AndroidBridge.setSystemBarColor) {
+          try { window.AndroidBridge.setSystemBarColor(statusHex, '#0b1a2e', lightIcons); } catch (e) {}
+        }
+      }
+
+      function syncNativeSchedule() {
+        if (window.AndroidBridge && window.AndroidBridge.updateSchedule) {
+          try {
+            window.AndroidBridge.updateSchedule(
+              state.settings.startTime,
+              state.settings.endTime,
+              Number(state.settings.intervalMin) || 40,
+              Number(state.settings.glassSizeMl) || 250,
+              !!state.settings.remindersEnabled
+            );
+          } catch (e) {}
+        }
+      }
+
+      function parseMin(hhmm) {
+        const [h, m] = (hhmm || '10:00').split(':').map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function fmt12(mins) {
+        const w = ((mins % 1440) + 1440) % 1440;
+        const h24 = Math.floor(w / 60);
+        const m = w % 60;
+        return `${h24 % 12 || 12}:${String(m).padStart(2, '0')} ${h24 >= 12 ? 'PM' : 'AM'}`;
+      }
+
+      function slotId(mins) {
+        return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      }
+
+      function getSlots() {
+        const s = parseMin(state.settings.startTime);
+        const e = parseMin(state.settings.endTime);
+        const step = Math.max(5, Number(state.settings.intervalMin) || 40);
+        const out = [];
+        for (let t = s; t <= e; t += step) {
+          out.push({ id: slotId(t), minutes: t, label: fmt12(t) });
+        }
+        return out;
+      }
+
+      function totalMl() {
+        return state.logs.reduce((acc, l) => acc + (Number(l.amount) || 0), 0);
+      }
+
+      function chime() {
+        if (!state.settings.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t0 = audioCtx.currentTime;
+          [523.25, 659.25].forEach((f, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(f, t0 + i * 0.09);
+            g.gain.setValueAtTime(0.0001, t0 + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.1, t0 + i * 0.09 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.09 + 0.35);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(t0 + i * 0.09); o.stop(t0 + i * 0.09 + 0.38);
+          });
+        } catch (e) {}
+      }
+
+      function showToast(title, sub) {
+        const t = document.getElementById('toast');
+        document.getElementById('toastTitle').textContent = title;
+        document.getElementById('toastSub').textContent = sub;
+        document.getElementById('toastAddBtn').textContent = `+${state.settings.glassSizeMl} ml`;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 5500);
+      }
+
+      function addDrink(ml, specificId) {
+        const amt = Number(ml) || state.settings.glassSizeMl;
+        state.logs.unshift({ amount: amt, ts: Date.now(), slotId: specificId || null });
+        if (specificId) {
+          if (!state.checkedSlots.includes(specificId)) state.checkedSlots.push(specificId);
+        } else {
+          const slots = getSlots();
+          const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+          const open = slots.filter(s => !state.checkedSlots.includes(s.id));
+          if (open.length) {
+            const due = open.filter(s => s.minutes <= nowMin + 20);
+            const pick = due.length ? due[due.length - 1] : open[0];
+            state.checkedSlots.push(pick.id);
+          }
+        }
+        save();
+        render();
+      }
+
+      function toggleSlot(id) {
+        const i = state.checkedSlots.indexOf(id);
+        if (i >= 0) {
+          state.checkedSlots.splice(i, 1);
+          const li = state.logs.findIndex(l => l.slotId === id);
+          if (li >= 0) state.logs.splice(li, 1);
+        } else {
+          state.checkedSlots.push(id);
+          state.logs.unshift({ amount: state.settings.glassSizeMl, ts: Date.now(), slotId: id });
+        }
+        save();
+        render();
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        if (state.today !== todayKey()) {
+          state.today = todayKey();
+          state.logs = [];
+          state.checkedSlots = [];
+          state.lastNotified = null;
+          save();
+        }
+
+        const hr = now.getHours();
+        document.getElementById('greetingText').textContent =
+          hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+        document.getElementById('dateText').textContent = now.toLocaleDateString(undefined, {
+          weekday: 'long', day: 'numeric', month: 'long'
+        });
+
+        const slots = getSlots();
+        if (!slots.length) return;
+
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const nowMin = hr * 60 + now.getMinutes();
+        const due = slots.find(s => s.minutes === nowMin);
+        if (state.settings.remindersEnabled && due && state.lastNotified !== `${state.today}_${due.id}`) {
+          state.lastNotified = `${state.today}_${due.id}`;
+          save();
+          chime();
+          showToast(`Drink water · ${due.label}`, `Take a sip (${state.settings.glassSizeMl} ml).`);
+        }
+
+        if (!state.settings.remindersEnabled) {
+          document.getElementById('nextCountdown').textContent = 'Paused';
+          document.getElementById('nextTime').textContent = 'Off';
+          return;
+        }
+        const next = slots.find(s => s.minutes * 60 > nowSec);
+        let diff = 0;
+        if (next) {
+          diff = next.minutes * 60 - nowSec;
+          document.getElementById('nextTime').textContent = next.label;
+        } else {
+          diff = (86400 - nowSec) + slots[0].minutes * 60;
+          document.getElementById('nextTime').textContent = `Tomorrow ${slots[0].label}`;
+        }
+        const h = Math.floor(diff / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        document.getElementById('nextCountdown').textContent = h > 0
+          ? `In ${h}h ${String(m).padStart(2, '0')}m`
+          : `In ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function render() {
+        const slots = getSlots();
+        const ml = totalMl();
+        const goal = Math.max(100, Number(state.settings.dailyGoalMl) || 2500);
+        const pct = Math.min(100, Math.round((ml / goal) * 100));
+        const doneCount = slots.filter(s => state.checkedSlots.includes(s.id)).length;
+
+        document.getElementById('intakeText').textContent = `${ml.toLocaleString()} / ${goal.toLocaleString()} ml`;
+        document.getElementById('remainText').textContent = `${doneCount} of ${slots.length} reminders done`;
+        document.getElementById('pctText').textContent = `${pct}%`;
+        document.getElementById('barFill').style.width = `${pct}%`;
+        document.getElementById('heroLogBtn').textContent = `+${state.settings.glassSizeMl} ml`;
+        document.getElementById('undoBtn').disabled = state.logs.length === 0;
+
+        const startL = fmt12(parseMin(state.settings.startTime));
+        const endL = fmt12(parseMin(state.settings.endTime));
+        document.getElementById('schedSub').textContent = `Every ${state.settings.intervalMin} min · ${startL} – ${endL}`;
+
+        document.getElementById('reminderToggle').classList.toggle('on', !!state.settings.remindersEnabled);
+        document.getElementById('reminderToggleLabel').textContent = state.settings.remindersEnabled ? 'Reminders active' : 'Reminders paused';
+        document.getElementById('soundToggle').classList.toggle('on', !!state.settings.soundEnabled);
+
+        const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+        const nextSlot = slots.find(s => !state.checkedSlots.includes(s.id) && s.minutes > nowMin);
+
+        const list = document.getElementById('timelineList');
+        list.innerHTML = slots.map(s => {
+          const isDone = state.checkedSlots.includes(s.id);
+          const isNext = !isDone && nextSlot && nextSlot.id === s.id;
+          const isDue = !isDone && s.minutes <= nowMin;
+          const cls = isDone ? 'done' : isNext ? 'next' : '';
+          const status = isDone ? 'Completed' : isNext ? 'Next reminder' : isDue ? 'Pending' : 'Scheduled';
+          const icon = isDone
+            ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+            : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C12 2.5 5 10.1 5 14.8C5 18.7 8.1 21.8 12 21.8C15.9 21.8 19 18.7 19 14.8C19 10.1 12 2.5 12 2.5Z"/></svg>`;
+          return `
+            <button class="t-row ${cls}" data-id="${s.id}">
+              <div class="t-left">
+                <div class="t-node">${icon}${isNext ? '<span class="t-live-dot"></span>' : ''}</div>
+                <div>
+                  <div class="t-name">Drink water</div>
+                  <div class="t-status">${status}</div>
+                </div>
+              </div>
+              <div class="t-time tabular">${s.label}</div>
+            </button>
+          `;
+        }).join('');
+        list.querySelectorAll('[data-id]').forEach(el => {
+          el.addEventListener('click', () => toggleSlot(el.getAttribute('data-id')));
+        });
+
+        document.getElementById('inStart').value = state.settings.startTime;
+        document.getElementById('inEnd').value = state.settings.endTime;
+        document.getElementById('inInterval').value = state.settings.intervalMin;
+        document.getElementById('inGoal').value = state.settings.dailyGoalMl;
+        document.getElementById('inGlass').value = state.settings.glassSizeMl;
+
+        syncNativeBar();
+        updateCountdown();
+      }
+
+      // Navigation tabs
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n === btn));
+          document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === `tab-${activeTab}`));
+          document.querySelector('.view-area').scrollTop = 0;
+          syncNativeBar();
+        });
+      });
+
+      // Actions
+      document.querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => addDrink(Number(b.getAttribute('data-ml')))));
+      document.getElementById('heroLogBtn').addEventListener('click', () => addDrink(state.settings.glassSizeMl));
+      document.getElementById('quickPlusBtn').addEventListener('click', () => {
+        addDrink(state.settings.glassSizeMl);
+        showToast('Logged', `Added ${state.settings.glassSizeMl} ml.`);
+      });
+      document.getElementById('toastAddBtn').addEventListener('click', () => {
+        addDrink(state.settings.glassSizeMl);
+        document.getElementById('toast').classList.remove('show');
+      });
+      document.getElementById('undoBtn').addEventListener('click', () => {
+        if (!state.logs.length) return;
+        const r = state.logs.shift();
+        if (r && r.slotId) state.checkedSlots = state.checkedSlots.filter(id => id !== r.slotId);
+        else if (state.checkedSlots.length) state.checkedSlots.pop();
+        save(); render();
+      });
+
+      document.getElementById('reminderToggle').addEventListener('click', () => {
+        state.settings.remindersEnabled = !state.settings.remindersEnabled;
+        save();
+        syncNativeSchedule();
+        render();
+      });
+      document.getElementById('soundToggle').addEventListener('click', () => {
+        state.settings.soundEnabled = !state.settings.soundEnabled;
+        save(); render();
+        if (state.settings.soundEnabled) chime();
+      });
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const s = document.getElementById('inStart').value || '10:00';
+        const e = document.getElementById('inEnd').value || '22:00';
+        if (parseMin(e) < parseMin(s)) {
+          showToast('Check times', 'End time must be after start time.');
+          return;
+        }
+        state.settings.startTime = s;
+        state.settings.endTime = e;
+        state.settings.intervalMin = Math.max(5, Math.min(180, Number(document.getElementById('inInterval').value) || 40));
+        state.settings.dailyGoalMl = Math.max(500, Math.min(6000, Number(document.getElementById('inGoal').value) || 2500));
+        state.settings.glassSizeMl = Math.max(50, Math.min(1000, Number(document.getElementById('inGlass').value) || 250));
+        save();
+        syncNativeSchedule();
+        render();
+        showToast('Saved', `Every ${state.settings.intervalMin} min updated.`);
+      });
+
+      document.getElementById('testDelayedBtn').addEventListener('click', () => {
+        if (window.AndroidBridge && window.AndroidBridge.testNotificationDelayed) {
+          try { window.AndroidBridge.testNotificationDelayed(5); } catch (e) {}
+          showToast('Scheduled in 5s', 'Lock your phone or go home to see it!');
+        } else {
+          setTimeout(() => showToast('Lock-screen test', `Drink ${state.settings.glassSizeMl} ml of water.`), 5000);
+          showToast('Scheduled in 5s', 'Alert will trigger in 5 seconds.');
+        }
+      });
+
+      document.getElementById('batteryBtn').addEventListener('click', () => {
+        if (window.AndroidBridge && window.AndroidBridge.openBatterySettings) {
+          try { window.AndroidBridge.openBatterySettings(); } catch (e) {}
+        }
+      });
+
+      document.getElementById('notifSettingsBtn').addEventListener('click', () => {
+        if (window.AndroidBridge && window.AndroidBridge.openNotificationSettings) {
+          try { window.AndroidBridge.openNotificationSettings(); } catch (e) {}
+        }
+      });
+
+      document.getElementById('testNotifyBtn').addEventListener('click', () => {
+        chime();
+        showToast('Test reminder', `Drink ${state.settings.glassSizeMl} ml of water.`);
+        if (window.AndroidBridge && window.AndroidBridge.testNotification) {
+          try { window.AndroidBridge.testNotification(); } catch (e) {}
+        }
+      });
+
+      document.getElementById('resetDayBtn').addEventListener('click', () => {
+        state.logs = []; state.checkedSlots = []; state.lastNotified = null;
+        save(); render();
+        showToast('Reset', "Today's progress cleared.");
+      });
+
+      window.syncPendingLogs();
+      syncNativeSchedule();
+      render();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>

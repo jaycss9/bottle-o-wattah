@@ -1,0 +1,26 @@
+Categories:
+  - Sports & Health
+  - Time
+License: MIT
+AuthorName: AquaPulse Contributors
+SourceCode: https://github.com/YOUR_USERNAME/AquaPulse
+IssueTracker: https://github.com/YOUR_USERNAME/AquaPulse/issues
+Changelog: https://github.com/YOUR_USERNAME/AquaPulse/releases
+
+AutoName: AquaPulse
+
+RepoType: git
+Repo: https://github.com/YOUR_USERNAME/AquaPulse.git
+
+Builds:
+  - versionName: 1.2.0
+    versionCode: 3
+    commit: v1.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.2.0
+CurrentVersionCode: 3

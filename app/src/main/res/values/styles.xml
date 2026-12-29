@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AquaPulse" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:statusBarColor">#10243D</item>
+        <item name="android:navigationBarColor">#0B1A2E</item>
+        <item name="android:windowBackground">#10243D</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

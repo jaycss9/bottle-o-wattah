@@ -1,0 +1,19 @@
+# Gradle & Android Studio
+.gradle/
+build/
+build_manual/
+local.properties
+*.iml
+.idea/
+
+# Signing keys & prebuilt APKs (never commit binary blobs for F-Droid)
+*.apk
+*.apk.idsig
+*.idsig
+*.aab
+*.jks
+*.keystore
+
+# OS junk
+.DS_Store
+Thumbs.db
