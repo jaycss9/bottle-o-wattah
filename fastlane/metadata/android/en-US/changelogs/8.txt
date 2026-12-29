@@ -1,0 +1,1 @@
+- Enlarged the centered water bottle and its live percentage/intake readout.
