@@ -208,6 +208,11 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
 
         @JavascriptInterface
+        public void updateWidgetData(int intakeMl, int goalMl, String nextLabel, int glassMl) {
+            WaterWidgetProvider.saveWidgetState(MainActivity.this, intakeMl, goalMl, nextLabel, glassMl);
+        }
+
+        @JavascriptInterface
         public void setSystemBarColor(String statusHex, String navHex, boolean lightStatusIcons) {
             runOnUiThread(() -> applySystemBarAppearance(statusHex, navHex, lightStatusIcons));
         }

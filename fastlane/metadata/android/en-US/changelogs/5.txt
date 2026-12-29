@@ -1,0 +1,3 @@
+- Added a Material You home-screen widget that follows system light/dark mode and dynamic accent colors.
+- Added one-tap quick-log button directly on the widget.
+- Syncs live hydration progress and next reminder time between the app and widget.

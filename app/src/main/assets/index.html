@@ -1184,6 +1184,13 @@
 
         syncNativeBar();
         updateCountdown();
+
+        if (window.AndroidBridge && window.AndroidBridge.updateWidgetData) {
+          try {
+            const nextLabel = nextSlot ? nextSlot.label : (slots.length ? slots[0].label : '10:00 AM');
+            window.AndroidBridge.updateWidgetData(ml, goal, state.settings.remindersEnabled ? nextLabel : 'Paused', Number(state.settings.glassSizeMl) || 250);
+          } catch (e) {}
+        }
       }
 
       // Navigation tabs
