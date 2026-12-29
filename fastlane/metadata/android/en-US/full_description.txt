@@ -1,4 +1,4 @@
-AquaPulse is a calm, minimal, 100% offline drink water reminder app for Android.
+Bottle’o’watah is a calm, minimal, 100% offline drink water reminder app for Android.
 
 Features:
 * Reliable background and lock-screen reminders every 40 minutes from 10:00 AM to 10:00 PM (19 daily reminders).

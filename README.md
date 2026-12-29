@@ -1,4 +1,4 @@
-# AquaPulse
+# Bottle’o’watah
 
 A minimal, offline-first drink water reminder app for Android with reliable background and lock-screen reminders every **40 minutes from 10:00 AM to 10:00 PM**.
 

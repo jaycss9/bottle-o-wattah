@@ -93,7 +93,7 @@ public class WaterReminderReceiver extends BroadcastReceiver {
         );
 
         String title = isTest
-                ? "AquaPulse lock-screen alert"
+                ? "Bottle’o’watah lock-screen alert"
                 : (slotLabel != null ? "Time to drink water · " + slotLabel : "Time to drink water");
         String body = "Take a refreshing sip (" + glassMl + " ml suggested) to stay hydrated.";
 
