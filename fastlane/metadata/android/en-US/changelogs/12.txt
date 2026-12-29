@@ -1,0 +1,1 @@
+- Version 1.7.0 (versionCode 12) signed with the original matching keystore certificate for seamless store updates.
