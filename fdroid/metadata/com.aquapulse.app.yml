@@ -2,15 +2,15 @@ Categories:
   - Sports & Health
   - Time
 License: MIT
-AuthorName: Bottle’o’watah Contributors
-SourceCode: https://github.com/YOUR_USERNAME/Bottle-o-watah
-IssueTracker: https://github.com/YOUR_USERNAME/Bottle-o-watah/issues
-Changelog: https://github.com/YOUR_USERNAME/Bottle-o-watah/releases
+AuthorName: jaycss9
+SourceCode: https://github.com/jaycss9/bottle-o-wattah
+IssueTracker: https://github.com/jaycss9/bottle-o-wattah/issues
+Changelog: https://github.com/jaycss9/bottle-o-wattah/releases
 
 AutoName: Bottle’o’watah
 
 RepoType: git
-Repo: https://github.com/YOUR_USERNAME/Bottle-o-watah.git
+Repo: https://github.com/jaycss9/bottle-o-wattah.git
 
 Builds:
   - versionName: 1.5.0
