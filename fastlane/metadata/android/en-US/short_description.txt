@@ -1,1 +1,1 @@
-Minimal offline drink water reminder with lock-screen alerts every 40 minutes.
+Simple water reminder app with alerts every 40 minutes and a moving bottle.

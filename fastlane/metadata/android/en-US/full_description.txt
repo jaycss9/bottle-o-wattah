@@ -1,13 +1,18 @@
-Bottle’o’watah is a calm, minimal, 100% offline drink water reminder app for Android.
+Bottle’o’watah is a simple and clean app that helps you drink enough water every day.
 
-Features:
-* Reliable background and lock-screen reminders every 40 minutes from 10:00 AM to 10:00 PM (19 daily reminders).
-* Fully customizable start time, end time, reminder interval, daily hydration goal, and default glass size.
-* Quick-log action directly from the lock-screen notification ("Drank 250 ml") plus raised quick-log buttons inside the app.
-* Clean timeline view to check off completed reminders and pause/resume alerts anytime.
-* Subtle day and night horizon scenery with gentle hardware tilt parallax.
-* Built-in 5-second lock-screen test alert and shortcut to battery optimization settings.
+It works completely offline. There are no ads, no sign-ups, and no tracking.
 
-Privacy & Open Source:
-* No ads, no tracking, no analytics, no accounts, and no proprietary SDKs.
-* All hydration logs and preferences stay locally on your device.
+What you get:
+* Reminders every 40 minutes from 10:00 AM to 10:00 PM (19 reminders a day).
+* Alerts on your home screen and lock screen, even when the app is closed.
+* A big water bottle in the center that fills up as you drink.
+* The water inside moves and shakes when you tilt or shake your phone.
+* Easy buttons (+150 ml, +250 ml, +350 ml, +500 ml) to add water fast.
+* A "Drank 250 ml" button right on the notification so you do not have to open the app.
+* Four calm themes that change with the time of day: Good morning, Good afternoon, Good evening, and Good night.
+* A clean schedule list where you can tick off drinks or pause reminders anytime.
+* A home-screen widget that matches your phone theme and can be resized.
+* Simple settings to change your start time, end time, reminder gap, daily goal, and glass size.
+
+Your privacy matters:
+All your water logs and settings stay only on your phone.
