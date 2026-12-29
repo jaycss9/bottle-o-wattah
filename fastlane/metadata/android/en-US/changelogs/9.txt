@@ -1,0 +1,3 @@
+- Unified the time-of-day theme (Morning, Afternoon, Evening, Night) across all three screens: Home, Schedule, and Settings.
+- Added matching scenic headers, deck colors, buttons, inputs, toast banners, and Android system bar colors for every scene.
+- Added the theme preview pill to Schedule and Settings as well.
