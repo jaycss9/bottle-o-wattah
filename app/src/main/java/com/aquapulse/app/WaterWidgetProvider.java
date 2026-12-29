@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.widget.RemoteViews;
 
 import java.util.Calendar;
@@ -28,6 +29,12 @@ public class WaterWidgetProvider extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         updateAllWidgets(context);
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions);
+        updateSingleWidget(context, appWidgetManager, appWidgetId, newOptions);
     }
 
     @Override
@@ -69,6 +76,13 @@ public class WaterWidgetProvider extends AppWidgetProvider {
         int[] ids = manager.getAppWidgetIds(component);
         if (ids == null || ids.length == 0) return;
 
+        for (int id : ids) {
+            Bundle options = manager.getAppWidgetOptions(id);
+            updateSingleWidget(context, manager, id, options);
+        }
+    }
+
+    private static void updateSingleWidget(Context context, AppWidgetManager manager, int widgetId, Bundle options) {
         SharedPreferences prefs = context.getSharedPreferences(ReminderScheduler.PREFS_NAME, Context.MODE_PRIVATE);
         String tk = todayKey();
         int intake = tk.equals(prefs.getString(KEY_WIDGET_DATE, ""))
@@ -78,6 +92,16 @@ public class WaterWidgetProvider extends AppWidgetProvider {
         int pct = Math.min(100, Math.round((intake * 100f) / goal));
         String nextLabel = prefs.getString(KEY_WIDGET_NEXT, "10:00 AM");
         if (nextLabel == null || nextLabel.isEmpty()) nextLabel = "10:00 AM";
+
+        int minWidth = options != null ? options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) : 250;
+        int minHeight = options != null ? options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 64) : 64;
+
+        boolean isLarge = minHeight >= 110;
+        boolean isCompact = !isLarge && minWidth < 190;
+
+        int layoutRes = isLarge
+                ? R.layout.widget_water_large
+                : (isCompact ? R.layout.widget_water_compact : R.layout.widget_water);
 
         Intent openIntent = new Intent(context, MainActivity.class);
         openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -97,21 +121,18 @@ public class WaterWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        String intakeText = String.format(Locale.US, "%,d / %,d ml", intake, goal);
-        String pctText = pct + "%";
-        String nextText = "Next · " + nextLabel;
-        String btnText = "+" + glassMl + " ml";
+        RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
+        views.setTextViewText(R.id.widget_pct, pct + "%");
+        views.setProgressBar(R.id.widget_progress, 100, pct, false);
+        views.setTextViewText(R.id.widget_add_btn, isCompact ? ("+" + glassMl) : ("+" + glassMl + " ml"));
 
-        for (int id : ids) {
-            RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_water);
-            views.setTextViewText(R.id.widget_intake, intakeText);
-            views.setTextViewText(R.id.widget_pct, pctText);
-            views.setTextViewText(R.id.widget_next, nextText);
-            views.setTextViewText(R.id.widget_add_btn, btnText);
-            views.setProgressBar(R.id.widget_progress, 100, pct, false);
-            views.setOnClickPendingIntent(R.id.widget_root, openPending);
-            views.setOnClickPendingIntent(R.id.widget_add_btn, addPending);
-            manager.updateAppWidget(id, views);
+        if (!isCompact) {
+            views.setTextViewText(R.id.widget_intake, String.format(Locale.US, "%,d / %,d ml", intake, goal));
+            views.setTextViewText(R.id.widget_next, "Next · " + nextLabel);
         }
+
+        views.setOnClickPendingIntent(R.id.widget_root, openPending);
+        views.setOnClickPendingIntent(R.id.widget_add_btn, addPending);
+        manager.updateAppWidget(widgetId, views);
     }
 }

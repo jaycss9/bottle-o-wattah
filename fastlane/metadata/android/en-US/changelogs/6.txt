@@ -1,0 +1,2 @@
+- Made the home-screen widget fully adjustable across compact (2×1), standard (4×1), and expanded (4×2+) sizes.
+- Widget layout now adapts automatically when resized on the home screen.
